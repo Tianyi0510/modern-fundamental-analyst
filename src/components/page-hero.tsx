@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Container } from "./container";
+import { pageTitleType } from "./page-title-type";
 
 type HeroVariant = "standard" | "portfolio" | "performance" | "support";
 const titleWidths: Record<HeroVariant, string> = {
@@ -26,7 +27,7 @@ export function PageHero({
 }) {
   const heading = (
     <h1
-      className={`mt-0 text-large-display text-balance ${action ? "whitespace-nowrap" : "max-[375px]:[&:lang(en)]:text-small-display"} max-[801px]:[overflow-wrap:anywhere] [&_em]:text-brand [&_em]:not-italic ${titleWidths[variant]}`}
+      className={`mt-0 text-balance ${pageTitleType} ${action ? "whitespace-nowrap" : ""} max-[801px]:[overflow-wrap:anywhere] [&_em]:text-brand [&_em]:not-italic ${titleWidths[variant]}`}
     >
       {title}
     </h1>

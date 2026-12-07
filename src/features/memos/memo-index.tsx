@@ -20,18 +20,24 @@ import { getLocalizedPath, type Locale } from "@/lib/i18n";
 const filterCopy = {
   en: {
     category: "Article category",
+    expand: "View All Investment Memos",
+    collapse: "Collapse Investment Memo List",
     all: "All categories",
     empty: "No published articles in this category yet.",
     count: (count: number) => `${count} published ${count === 1 ? "article" : "articles"}`,
   },
   "zh-tw": {
     category: "文章分類",
+    expand: "查看所有投資備忘錄",
+    collapse: "收合備忘錄清單",
     all: "所有分類",
     empty: "此分類尚未有已發布文章。",
     count: (count: number) => `${count} 篇已發布文章`,
   },
   "zh-cn": {
     category: "文章分类",
+    expand: "查看所有投资备忘录",
+    collapse: "收起备忘录列表",
     all: "所有分类",
     empty: "此分类尚无已发布文章。",
     count: (count: number) => `${count} 篇已发布文章`,
@@ -41,7 +47,6 @@ const filterCopy = {
 type MemoIndexProps = {
   memos: readonly MemoPreview[];
   locale: Locale;
-  label: string;
 };
 
 export function MemoIndex(props: MemoIndexProps) {
@@ -68,7 +73,6 @@ function UrlMemoIndex(props: MemoIndexProps) {
 function MemoIndexView({
   memos,
   locale,
-  label,
   category,
   setCategory,
 }: MemoIndexProps & {
@@ -116,7 +120,10 @@ function MemoIndexView({
             className={appearance["memo-disclosure"]}
             summary={
               <>
-                <span>{label}</span>
+                <span>
+                  <span className="group-data-[open]/memo-list:hidden">{text.expand}</span>
+                  <span className="hidden group-data-[open]/memo-list:inline">{text.collapse}</span>
+                </span>
                 <span className={appearance["memo-summary-meta"]}>
                   <span className={appearance["memo-count"]}>{String(visibleMemos.length).padStart(2, "0")}</span>
                   <ChevronDown aria-hidden="true" size={24} strokeWidth={2} />

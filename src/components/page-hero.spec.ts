@@ -1,5 +1,49 @@
 import { expect, test } from "@playwright/test";
 
+function renderedWordLines(heading: Element) {
+  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+  const lines: Record<number, string[]> = {};
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    for (const match of node.textContent!.matchAll(/\S+/g)) {
+      const range = document.createRange();
+      range.setStart(node, match.index);
+      range.setEnd(node, match.index + match[0].length);
+      const y = Math.round(range.getBoundingClientRect().y);
+      (lines[y] ??= []).push(match[0]);
+    }
+  }
+  return Object.values(lines).map((words) => words.join(" "));
+}
+
+test(
+  "English page titles share the mobile breakpoint and reflow at its edges",
+  { tag: "@mobile" },
+  async ({ page }) => {
+    for (const [route, lineCounts] of [
+      ["/", [2, 3]],
+      ["/disclaimer", [2, 3]],
+      ["/about", [3, 4]],
+      ["/memos", [3, 4]],
+      ["/memos/microsoft-stock-analysis-fiscal-year-2024", [3, 3]],
+    ] as const) {
+      await page.goto(route);
+      const heading = page.locator("h1");
+      for (const [index, width] of [430, 431].entries()) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.evaluate(() => document.fonts.ready);
+        await expect(heading).toHaveCSS("font-size", width === 430 ? "38px" : "51px");
+        const lines = await heading.evaluate(renderedWordLines);
+        expect(lines, route).toHaveLength(lineCounts[index]!);
+        expect(lines).not.toContain("and");
+        expect(lines).not.toContain("with");
+        if (route === "/about") expect(lines).toContain("and invest with");
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      }
+    }
+  },
+);
+
 test("narrow English heroes keep fitting words intact without overflow", { tag: "@mobile" }, async ({ page }) => {
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
@@ -61,8 +105,18 @@ test("narrow English heroes keep fitting words intact without overflow", { tag: 
 
 for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
   test(`${prefix || "English"} mobile headings keep phrases together`, { tag: "@mobile" }, async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${prefix}/about`);
+    for (const [width, englishSize] of [
+      [320, 38],
+      [374, 38],
+      [375, 38],
+      [430, 38],
+      [431, 51],
+      [390, 38],
+    ] as const) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(page.locator("h1")).toHaveCSS("font-size", `${prefix ? 51 : englishSize}px`);
+    }
     await page.evaluate(() => document.fonts.ready);
     if (prefix) {
       const phrase = prefix === "/zh-tw" ? "投資" : "投资";
@@ -90,21 +144,7 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
     const heading = page.locator(".cta h2");
     await expect(heading).toBeVisible();
     if (!prefix) {
-      const lines = await heading.evaluate((heading) => {
-        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-        const lines: Record<number, string[]> = {};
-        while (walker.nextNode()) {
-          const node = walker.currentNode;
-          for (const match of node.textContent!.matchAll(/\S+/g)) {
-            const range = document.createRange();
-            range.setStart(node, match.index);
-            range.setEnd(node, match.index + match[0].length);
-            const y = Math.round(range.getBoundingClientRect().y);
-            (lines[y] ??= []).push(match[0]);
-          }
-        }
-        return Object.values(lines).map((words) => words.join(" "));
-      });
+      const lines = await heading.evaluate(renderedWordLines);
       expect(lines).not.toContain("With");
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

@@ -1,17 +1,10 @@
-import { SubscriptionConfirmationPage } from "@/app/_components/subscription-confirmation-page";
-import { createPageMetadata } from "@/lib/site-config";
-import { confirmationCopy } from "@/features/subscriptions/confirmation-copy";
+import {
+  createConfirmationMetadata,
+  SubscriptionConfirmationPage,
+} from "@/app/_components/subscription-confirmation-page";
 
-export const metadata = {
-  ...createPageMetadata({
-    title: confirmationCopy["zh-tw"].subject,
-    description: confirmationCopy["zh-tw"].body,
-    path: "/subscription-confirmation",
-    indexable: false,
-    locale: "zh-tw",
-  }),
-  referrer: "no-referrer" as const,
-};
+export const metadata = createConfirmationMetadata("zh-tw");
+
 export default function Page({ searchParams }: { searchParams: Promise<{ token?: string | string[] }> }) {
   return <SubscriptionConfirmationPage locale="zh-tw" searchParams={searchParams} />;
 }

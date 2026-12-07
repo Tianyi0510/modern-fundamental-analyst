@@ -126,7 +126,7 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
     for (const path of paths) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
-      for (const width of [320, 375, 390, 430]) {
+      for (const width of [320, 375, 390, 430, 431]) {
         await page.setViewportSize({ width, height: 844 });
         const result = await page.locator(".page-hero h1").evaluate((h) => {
           const row = h.parentElement!.getBoundingClientRect();
@@ -135,6 +135,7 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
           const text = document.createRange();
           text.selectNodeContents(h.querySelector("em")!.firstChild!);
           return {
+            size: getComputedStyle(h).fontSize,
             lines: text.getClientRects().length,
             fits: title.width + 16 + action.width <= row.width + 0.01,
             sameRow: Math.abs(title.top - action.top) < 1 && Math.abs(row.right - action.right) < 1,
@@ -142,6 +143,7 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
             contained: title.right <= row.right + 1 && action.right <= row.right + 1,
           };
         });
+        expect(result.size, path).toBe(!prefix && width <= 430 ? "38px" : "51px");
         expect(result.lines, path).toBe(1);
         expect(result.contained, path).toBe(true);
         expect(result.fits ? result.sameRow : result.nextRow, path + " at " + width).toBe(true);

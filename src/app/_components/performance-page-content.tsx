@@ -1,3 +1,4 @@
+import { dateTextType, sectionNumberType } from "@/components/editorial-type";
 import { ResponsiveHeadingBreak } from "@/components/heading-phrases";
 import { portfolioTwrSnapshot } from "@/features/portfolio/portfolio-twr";
 import { PortfolioMetric } from "@/features/portfolio/portfolio-metric";
@@ -181,7 +182,7 @@ export function PerformancePageContent({ locale }: { locale: Locale }) {
           intro={
             <>
               <p>{text.intro}</p>
-              <small className={appearance["date-text"]}>
+              <small className={dateTextType}>
                 {isChinese ? "截至 " : "As of "}
                 <time dateTime={portfolioSnapshot.asOf}>{asOf}</time>
                 {isChinese ? " · 每月更新" : " · Updated monthly"}
@@ -218,7 +219,7 @@ export function PerformancePageContent({ locale }: { locale: Locale }) {
         </PageHero>
         <section className={appearance["returns"] + " " + appearance["shell"]}>
           <div className={appearance["section-heading"]}>
-            <p className={appearance["section-number"]}>{text.chart}</p>
+            <p className={sectionNumberType}>{text.chart}</p>
             <h2>{text.measured}</h2>
           </div>
           <PerformanceChart locale={locale} />

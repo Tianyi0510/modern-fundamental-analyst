@@ -1,7 +1,10 @@
+import { dateTextType, sectionNumberType } from "@/components/editorial-type";
+import { pageTitleType } from "@/components/page-title-type";
 import { HeadingPhrases, ResponsiveHeadingBreak } from "@/components/heading-phrases";
 import { holdingPath } from "@/features/portfolio/holding-path";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { portfolioTwrSnapshot } from "@/features/portfolio/portfolio-twr";
+import { FinancialValueScroll } from "@/features/portfolio/financial-value-scroll";
 import { PortfolioMetric } from "@/features/portfolio/portfolio-metric";
 import { HomeReturnBars } from "./home-return-bars";
 import { appearance } from "./home-page-content.styles";
@@ -55,7 +58,7 @@ const copy = {
     viewPerformance: "Track portfolio performance",
     memosLabel: "04 · Investment memos",
     memosTitle: ["Published investment research", "with accountability"],
-    viewAllMemos: "View all investment memos",
+    viewAllMemos: "View More Investment Memos",
     contactLabel: "05 · Contact",
     contactTitle: ["Stay connected with", "the latest research"],
     contactLink: "Get in touch",
@@ -98,7 +101,7 @@ const copy = {
     viewPerformance: "追蹤投資組合績效",
     memosLabel: "04 · 投資備忘錄",
     memosTitle: ["公開投資研究，", ["為自己的", "判斷負責"]],
-    viewAllMemos: "查看所有投資備忘錄",
+    viewAllMemos: "查看更多投資備忘錄",
     contactLabel: "05 · 聯絡",
     contactTitle: ["持續掌握", "最新研究"],
     contactLink: "聯絡",
@@ -141,7 +144,7 @@ const copy = {
     viewPerformance: "追踪投资组合业绩",
     memosLabel: "04 · 投资备忘录",
     memosTitle: ["公开投资研究，", ["为自己的", "判断负责"]],
-    viewAllMemos: "查看所有投资备忘录",
+    viewAllMemos: "查看更多投资备忘录",
     contactLabel: "05 · 联系",
     contactTitle: ["持续关注", "最新研究"],
     contactLink: "联系",
@@ -176,11 +179,15 @@ export function HomePageContent({ locale }: { locale: Locale }) {
           <SiteHeader copy={getNavigationCopy(locale)} locale={locale} />
         </Activity>
       </div>
-      <main id="main-content" tabIndex={-1} className="@container/financial-summary">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="@container/financial-summary [@media(max-width:430px)]:[&:lang(en)]:[--font-size-large-headline:var(--font-size-small-headline)]"
+      >
         <div className={appearance["home-opening"]}>
           <div className={appearance["hero-band"]}>
             <section className={appearance["hero"] + " @container/financial-summary " + appearance["shell"]}>
-              <h1>
+              <h1 className={pageTitleType}>
                 <HeadingPhrases text={text.hero[0]} />
                 <ResponsiveHeadingBreak locale={locale} />
                 <em>
@@ -240,7 +247,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
 
         <section className={appearance["home-about"] + " " + appearance["shell"]}>
           <div>
-            <p className={appearance["section-number"]}>{text.aboutLabel}</p>
+            <p className={sectionNumberType}>{text.aboutLabel}</p>
             <h2>
               {text.aboutTitle[0]}
               <ResponsiveHeadingBreak locale={locale} />
@@ -260,7 +267,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
 
         <div className={appearance["home-portfolio-section"]}>
           <section className={appearance["intro"] + " " + appearance["shell"]}>
-            <p className={appearance["section-number"]}>{text.portfolioLabel}</p>
+            <p className={sectionNumberType}>{text.portfolioLabel}</p>
             <h2>
               {text.portfolioTitle[0]}
               <br />
@@ -341,7 +348,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
         <section className={appearance["performance-home"]}>
           <div className={appearance["shell"] + " @container/home-performance"}>
             <div className={appearance["section-heading"] + " " + "inverse"}>
-              <p className={appearance["section-number"]}>{text.performanceLabel}</p>
+              <p className={sectionNumberType}>{text.performanceLabel}</p>
               <h2>
                 {text.performanceTitle[0]}
                 <br />
@@ -357,19 +364,18 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                 ]}
               />
               <div className={appearance["performance-copy"]}>
-                <div
-                  className="performance-value financial-value-scroll max-w-full overflow-x-auto overflow-y-hidden"
-                  role="region"
-                  aria-label="XIRR"
-                  // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Native scroll regions need keyboard focus.
-                  tabIndex={0}
-                >
-                  <strong className="block w-max min-w-full whitespace-nowrap">
-                    {formatPercent(portfolioSnapshot.xirr)}
-                  </strong>
+                <div className="performance-value max-w-full min-w-0">
+                  <span id="home-performance-xirr-label" className="sr-only">
+                    XIRR
+                  </span>
+                  <FinancialValueScroll labelId="home-performance-xirr-label" locale={locale}>
+                    <strong className="block w-max min-w-full whitespace-nowrap">
+                      {formatPercent(portfolioSnapshot.xirr)}
+                    </strong>
+                  </FinancialValueScroll>
                 </div>
                 <p>{text.performanceCopy(benchmarkReturn)}</p>
-                <small className={appearance["date-text"]}>
+                <small className={dateTextType}>
                   {text.asOf} <time dateTime={portfolioSnapshot.asOf}>{portfolioDate}</time> · {text.updatedMonthly}
                   {locale === "en" ? "." : "。"}
                 </small>
@@ -388,7 +394,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
         <div className={appearance["memos-home-band"]}>
           <section className={appearance["memos-home"] + " " + appearance["shell"]}>
             <div className={appearance["section-heading"]}>
-              <p className={appearance["section-number"]}>{text.memosLabel}</p>
+              <p className={sectionNumberType}>{text.memosLabel}</p>
               <h2>
                 {text.memosTitle[0]}
                 <ResponsiveHeadingBreak locale={locale} />

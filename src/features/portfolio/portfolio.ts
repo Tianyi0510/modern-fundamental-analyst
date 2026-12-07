@@ -9,8 +9,6 @@ import {
   portfolioPurchases,
 } from "@/features/portfolio/portfolio-detail";
 
-export type { PortfolioHolding } from "@/features/portfolio/portfolio-calculations";
-
 const latestValuation = portfolioMonthlyValuations.at(-1);
 if (!latestValuation) throw new Error("The portfolio needs at least one monthly valuation");
 const asOf = latestValuation.date;

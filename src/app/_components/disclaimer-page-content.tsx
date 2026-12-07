@@ -1,3 +1,4 @@
+import { sectionNumberType } from "@/components/editorial-type";
 import { HeadingPhrases, ResponsiveHeadingBreak } from "@/components/heading-phrases";
 import { appearance } from "./disclaimer-page-content.styles";
 import { PageFooter } from "@/app/_components/page-footer";
@@ -142,7 +143,7 @@ export function DisclaimerPageContent({ locale }: { locale: Locale }) {
             return (
               <section className={appearance["legal-section"]} key={title}>
                 <div className={appearance["legal-content"] + " " + appearance["shell"]}>
-                  <SectionLabel className={appearance["section-number"] + " " + appearance["legal-section-label"]}>
+                  <SectionLabel className={sectionNumberType + " " + appearance["legal-section-label"]}>
                     <span>{String(index + 1).padStart(2, "0")}</span>
                     <span aria-hidden="true">·</span>
                     <span>{title}</span>

@@ -20,7 +20,7 @@ export function FinancialValueScroll({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [overflow, setOverflow] = useState(false);
+  const [overflow, setOverflow] = useState<boolean | undefined>(undefined);
   useEffect(() => {
     const region = ref.current;
     if (!region) return;
@@ -44,8 +44,8 @@ export function FinancialValueScroll({
         role="region"
         aria-labelledby={labelId}
         aria-describedby={overflow ? `${labelId}-hint` : undefined}
-        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Overflowing native scroll regions need keyboard focus.
-        tabIndex={overflow ? 0 : undefined}
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Keep the scroll region keyboard-accessible until measurement confirms it fits.
+        tabIndex={overflow === false ? undefined : 0}
       >
         {children}
       </div>

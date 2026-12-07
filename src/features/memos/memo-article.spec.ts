@@ -58,7 +58,10 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
           ),
         );
       for (const gap of entryGaps) expect(gap).toBeCloseTo(paragraphGap, 1);
-      await expect(hero.locator("h1")).toHaveCSS("font-size", width < 800 ? "51px" : width < 1200 ? "67px" : "90px");
+      await expect(hero.locator("h1")).toHaveCSS(
+        "font-size",
+        !prefix && width <= 430 ? "38px" : width < 800 ? "51px" : width < 1200 ? "67px" : "90px",
+      );
       await expect(hero.locator("h1")).toHaveCSS("margin-block-start", "0px");
       await expect(hero.locator("h1")).toHaveCSS("margin-block-end", "48px");
       const share = hero.getByRole("button");

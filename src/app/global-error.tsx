@@ -1,5 +1,7 @@
 "use client";
 
+import { pageTitleType } from "@/components/page-title-type";
+import "./globals.css";
 import { useReportError } from "@/components/use-report-error";
 
 export default function GlobalError({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
@@ -8,7 +10,7 @@ export default function GlobalError({ error, retry }: { error: Error & { digest?
     <html lang="en">
       <body>
         <main id="main-content" tabIndex={-1}>
-          <h1>Unable to Load This Page</h1>
+          <h1 className={pageTitleType}>Unable to Load This Page</h1>
           <button type="button" onClick={retry}>
             Try Again
           </button>

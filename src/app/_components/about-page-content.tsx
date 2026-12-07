@@ -1,3 +1,4 @@
+import { sectionNumberType } from "@/components/editorial-type";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Check, X } from "lucide-react";
 import { brandSurface } from "@/components/brand-surface";
@@ -326,7 +327,7 @@ export function AboutPageContent({ locale }: { locale: Locale }) {
                 data-after-hero={index === 0 ? "" : undefined}
                 className={appearance["about-section"] + " " + appearance["shell"]}
               >
-                <p className={appearance["section-number"] + " " + appearance["about-section-label"]}>
+                <p className={sectionNumberType + " " + appearance["about-section-label"]}>
                   <span>{number}</span>
                   <span aria-hidden="true">·</span>
                   <span>{sectionName}</span>

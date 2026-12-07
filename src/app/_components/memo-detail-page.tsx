@@ -1,3 +1,4 @@
+import { pageTitleType } from "@/components/page-title-type";
 import { HeadingPhrases } from "@/components/heading-phrases";
 import { appearance } from "./memo-detail-page.styles";
 import { createMemoBreadcrumbStructuredData, createMemoStructuredData } from "@/features/memos/memo-pages";
@@ -49,7 +50,7 @@ export function MemoDetailPage({ locale, slug }: { locale: Locale; slug: string 
         <article className={appearance["memo-article"]}>
           <div className={appearance["memo-article-header-band"]}>
             <header className={appearance["memo-article-header"] + " " + appearance["shell"]}>
-              <h1>
+              <h1 className={pageTitleType}>
                 <HeadingPhrases text={memo.titlePhrases ?? memo.title} />
               </h1>
               <div className={appearance["article-meta"]}>

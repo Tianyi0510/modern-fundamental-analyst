@@ -50,6 +50,21 @@ for (const { prefix, language, locale, retry, error } of variants) {
     }
   });
 
+  test(`${locale} recovery and Home use the same title scale`, { tag: "@mobile" }, async ({ page }) => {
+    for (const width of [430, 431, 834, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(prefix || "/");
+      const size = await page.locator("main h1").evaluate((el) => getComputedStyle(el).fontSize);
+      await expect(page.locator(".home-about h2")).toHaveCSS(
+        "font-size",
+        width === 430 && !prefix ? "28px" : width < 800 ? "38px" : width < 1200 ? "51px" : "67px",
+      );
+      const response = await page.goto(`${prefix}/unknown-review-path`);
+      expect(response?.status()).toBe(404);
+      await expect(page.locator("main h1")).toHaveCSS("font-size", size);
+    }
+  });
+
   for (const javaScriptEnabled of [true, false]) {
     test.describe(`${locale} 404 with JavaScript ${javaScriptEnabled ? "enabled" : "disabled"}`, () => {
       test.use({ javaScriptEnabled, extraHTTPHeaders: { "x-site-locale": "untrusted-locale" } });
@@ -174,26 +189,37 @@ for (const { prefix, language, locale, retry, error } of variants) {
     }
   });
 
-  test(`${locale} a client rendering failure offers a localized working retry`, async ({ page }) => {
-    await page.addInitScript(() => {
-      const Original = Intl.NumberFormat;
-      // Inject a browser-only failure in PortfolioTable, without modifying application code.
-      Intl.NumberFormat = new Proxy(Original, {
-        construct(target, args: ConstructorParameters<typeof Intl.NumberFormat>) {
-          if (args[1]?.style === "currency" && !sessionStorage.getItem("allow-formatting")) {
-            throw new Error("private-test-rendering-failure");
-          }
-          return Reflect.construct(target, args);
-        },
+  test(
+    `${locale} a client rendering failure offers a localized working retry`,
+    { tag: "@mobile" },
+    async ({ page }) => {
+      await page.addInitScript(() => {
+        const Original = Intl.NumberFormat;
+        // Inject a browser-only failure in PortfolioTable, without modifying application code.
+        Intl.NumberFormat = new Proxy(Original, {
+          construct(target, args: ConstructorParameters<typeof Intl.NumberFormat>) {
+            if (args[1]?.style === "currency" && !sessionStorage.getItem("allow-formatting")) {
+              throw new Error("private-test-rendering-failure");
+            }
+            return Reflect.construct(target, args);
+          },
+        });
       });
-    });
-    await page.goto(`${prefix}/portfolio`);
-    await expect(page.locator("main h1")).toHaveText(error);
-    await expect(page.locator("main")).not.toContainText("private-test-rendering-failure");
-    await page.evaluate(() => sessionStorage.setItem("allow-formatting", "1"));
-    await page.getByRole("button", { name: retry, exact: true }).click();
-    await expect(page.locator(".portfolio-page")).toBeVisible();
-  });
+      await page.goto(`${prefix}/portfolio`);
+      await expect(page.locator("main h1")).toHaveText(error);
+      for (const width of [430, 431, 834, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await expect(page.locator("main h1")).toHaveCSS(
+          "font-size",
+          width === 430 && !prefix ? "38px" : width < 800 ? "51px" : width < 1200 ? "67px" : "90px",
+        );
+      }
+      await expect(page.locator("main")).not.toContainText("private-test-rendering-failure");
+      await page.evaluate(() => sessionStorage.setItem("allow-formatting", "1"));
+      await page.getByRole("button", { name: retry, exact: true }).click();
+      await expect(page.locator(".portfolio-page")).toBeVisible();
+    },
+  );
 }
 
 for (const mobile of [false, true]) {

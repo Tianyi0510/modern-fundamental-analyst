@@ -1,5 +1,6 @@
 "use client";
 
+import { pageTitleType } from "@/components/page-title-type";
 import { appearance } from "./page-error.styles";
 import { Button } from "./ui/button";
 
@@ -16,7 +17,7 @@ export function PageError({ locale, retry }: { locale: Locale; retry: () => void
   const text = copy[locale];
   return (
     <main className={appearance["not-found"]} id="main-content" tabIndex={-1}>
-      <h1>{text.title}</h1>
+      <h1 className={pageTitleType}>{text.title}</h1>
       <Button type="button" onClick={retry}>
         {text.retry}
       </Button>

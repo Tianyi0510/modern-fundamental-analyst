@@ -284,7 +284,7 @@ Google Fonts is the source of the retained families, not a requirement to fetch 
 | Role              | Desktop size / line height | Mobile size / line height | Leading | Weight | Tracking | Use                                                               |
 | ----------------- | -------------------------- | ------------------------- | ------- | ------ | -------- | ----------------------------------------------------------------- |
 | `Large Display`   | 90 / 103.5                 | 51 / 58.65                | 1.15    | 700    | 0        | All page Hero H1s; featured return                                |
-| `Medium Display`  | 67 / 77.05                 | 51 / 58.65                | 1.15    | 700    | 0        | Support amounts; summary KPIs fixed at 51px                       |
+| `Medium Display`  | 67 / 77.05                 | 51 / 58.65                | 1.15    | 700    | 0        | Support amounts; summary KPIs                                     |
 | `Small Display`   | 38 / 43.7                  | 38 / 43.7                 | 1.15    | 700    | 0        | Chart-ring figures                                                |
 | `Large Headline`  | 67 / 77.05                 | 38 / 43.7                 | 1.15    | 700    | 0        | Major Home sections                                               |
 | `Medium Headline` | 51 / 58.65                 | 38 / 43.7                 | 1.15    | 700    | 0        | Reserved intermediate headline role                               |
@@ -297,17 +297,17 @@ Google Fonts is the source of the retained families, not a requirement to fetch 
 | `Medium Body`     | 16 / 24                    | 16 / 24                   | 1.5     | 400    | 0        | Article and Disclaimer prose                                      |
 | `Small Body`      | 16 / 24                    | 16 / 24                   | 1.5     | 400    | 0        | Card copy, instructions, table figures, dates, notes and feedback |
 
-Below 375px, English PageHero titles without an action use Small Display (38px) so long words fit. The table lists desktop and mobile values. Below 50rem use mobile sizes. From 50rem to below 75rem use Large Display 67px; Medium Display, Large Headline and Medium Headline 51px; other roles use desktop sizes. At 75rem use desktop sizes. Breakpoints change size only; leading, weight and tracking stay fixed. Layout breakpoints remain independent.
+The table lists desktop and mobile values. Below 50rem use mobile sizes. From 50rem to below 75rem use Large Display 67px; Medium Display, Large Headline and Medium Headline 51px; other roles use desktop sizes. At 75rem use desktop sizes. Breakpoints change size only; leading, weight and tracking stay fixed. Layout breakpoints remain independent.
 
 Apply these role assignments and exceptions:
 
-- Every page Hero H1 uses Large Display, including memo articles, preferences and confirmation pages.
-- Home section headings use Large Headline; memo/form headings use Large Title. Article H2/H3 use Small Headline/Medium Title.
-- Summary KPIs remain 51px at every width. Support amounts use responsive Medium Display; ring values use Small Display. Financial figures use tabular numerals.
+- Page Hero titles default to Large Display. English page Hero titles share a 430px breakpoint across Home, editorial pages, memo articles, Disclaimer, individual holdings and recovery pages. At viewport widths up to and including 430px they use Small Display (38px at the default text size). Above 430px they use Large Display. Chinese page Hero titles use Large Display throughout. Holding tickers stay on one line in every locale.
+- Home section headings use Large Headline. Through 430px, English Home section headings use the Small Headline size (28px) below the 38px page title; English Home memo card titles at these widths use Medium Title (21px). Other memo card titles and form headings use Large Title. Article H2/H3 use Small Headline/Medium Title.
+- Summary KPIs use 51px. On mobile, when the market value column has less than 322px of usable width, the Portfolio market value uses Small Display (38px at default text size). Enlarged figures retain local scrolling. The featured Home XIRR uses the same overflow hint and keyboard focus behavior as summary figures. Support amounts use responsive Medium Display; ring values use Small Display. Financial figures use tabular numerals.
 - CTAs use Large Label. Copy Article Link and Toast titles use Small Body, matching article metadata. Email Preferences links also use Small Body (16px, weight 400) in both subscription form variants. Ordinary navigation uses Medium Label.
 - Footer links use the row sizing specified in [Footer column alignment](#footer-column-alignment). Mobile Sidebar controls retain 48px targets.
 
-The article title, metadata, summary, language notice, outline, main prose, References panel and disclaimer all span the Header content container at every viewport width. Heading semantics remain independent of visual size. Touch padding is independent of line height. Chart labels use Small Body with SVG alignment compensation. Cartesian tick labels use `muted-foreground` in both themes and must meet 4.5:1 contrast against the chart surface.
+The article title, metadata, summary, language notice, outline, main prose, References panel and disclaimer all span the Header content container at every viewport width. Heading semantics remain independent of visual size. Touch padding is independent of line height. Home return bars and Performance charts share the Portfolio and benchmark series colors in both themes. Chart labels use Small Body with SVG alignment compensation. Cartesian tick labels use `muted-foreground` in both themes and must meet 4.5:1 contrast against the chart surface.
 
 `typography-roles.spec.ts` checks computed metrics and reflow. `financial-type-hierarchy.spec.ts` checks complete values at regular and enlarged text sizes. Assert rendered behavior, not class strings.
 
@@ -745,7 +745,7 @@ Spacing belongs to one owner: section padding surrounds the complete block; a gr
 
 Data blocks use `--radius-data`; Investment Memo Cards, their inner Card and the grid use `--radius-memo`. Both aliases map to Fluent `--borderRadiusNone` (0px), including hover/focus states. General form and chart Cards retain XLarge (8px).
 
-On Home, leave 48px from the bottom of the memo grid to the “View all investment memos” link and 64px from the link to the bottom edge of its band. Memo cards use 48px outer content insets at every viewport width, including the footer bottom inset. Performance chart X-axis labels reserve a 48px axis height and a 16px tick gap to separate them from the lowest Y-axis label.
+On Home, leave 48px from the bottom of the memo grid to the “View More Investment Memos” link and 64px from the link to the bottom edge of its band. Memo cards use 48px outer content insets at every viewport width, including the footer bottom inset. Performance chart X-axis labels reserve a 48px axis height and a 16px tick gap to separate them from the lowest Y-axis label.
 
 Contact, Subscribe and Support retain their action label and add the shared shadcn/ui Spinner while pending. The decorative spinner is hidden from assistive technology and disables rotation for reduced motion; a separate live status announces the localized pending message.
 
@@ -761,7 +761,7 @@ Each Performance chart reserves a 300px Skeleton so the page stays stable while 
 
 Performance charts include a 1px dashed reference line at 0% (6px dash, 4px gap), using `--chart-reference`: black in light mode and `#cccccc` in dark mode. The reference extends the Y-axis domain when needed and does not change the return data or series styles.
 
-Support amounts use Medium Display, (51px mobile, 67px wide desktop, weight 700); summary KPIs instead remain 51px at every viewport. Amount cards retain 1px internal separators using `--border-strong`: black in light mode and white in dark mode.
+Support amounts use Medium Display (51px mobile, 67px wide desktop, weight 700). Amount cards retain 1px internal separators using `--border-strong`: black in light mode and white in dark mode.
 
 Page Heroes begin with the main heading; omit the decorative dot and page/category label above it in every locale. Follow the [vertical rhythm](#hero-summaries-and-vertical-rhythm) for Hero insets and title spacing. Navigation links and section labels remain unchanged. The Home allocation ring centers its count and label when its diameter is at least 10rem. Below that threshold, the caption moves 16px below the ring at its original type size. The legend starts 48px below the complete figure in either layout.
 
@@ -818,7 +818,9 @@ The [article taxonomy](WEB_APPLICATION_ARCHITECTURE.md#article-taxonomy) defines
 
 Use shadcn/ui Field, FieldLabel and Native Select for the category control. Keep a visible localized label, native keyboard behavior, a polite result count and Empty for categories without published articles. Bound the control width on wider screens; use existing typography, color and spacing tokens.
 
-| Viewport    | Cards                        | View all investment memos                                                     |
+The Home link opens the memo index. On the index, the disclosure names its next action: “View All Investment Memos” or “Collapse Investment Memo List”.
+
+| Viewport    | Cards                        | Memo list disclosure                                                          |
 | ----------- | ---------------------------- | ----------------------------------------------------------------------------- |
 | Up to 800px | Show only the first card     | List published matches; include the two planned articles under All categories |
 | Above 800px | Retain the three-slot layout | List published matches; hide planned rows                                     |

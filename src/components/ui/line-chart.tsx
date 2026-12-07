@@ -1,8 +1,8 @@
 "use client";
 
 import { Empty, EmptyDescription } from "./empty";
-import { CartesianGrid, ReferenceLine, Line, LineChart as RechartsLineChart, XAxis, YAxis } from "recharts";
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "./chart";
+import { CartesianGrid, ReferenceLine, Line, LineChart as RechartsLineChart, Tooltip, XAxis, YAxis } from "recharts";
+import { ChartContainer, ChartTooltipContent, type ChartConfig } from "./chart";
 
 export function LineChart({
   data,
@@ -11,7 +11,6 @@ export function LineChart({
   label,
   emptyMessage,
   dashedSeries = [],
-  showPoints = false,
   referenceValue,
   formatX,
   formatY,
@@ -23,7 +22,6 @@ export function LineChart({
   label: string;
   emptyMessage: string;
   dashedSeries?: string[];
-  showPoints?: boolean;
   referenceValue?: number;
   formatX?: (value: string | number) => string;
   formatY?: (value: number) => string;
@@ -37,7 +35,6 @@ export function LineChart({
     );
   return (
     <ChartContainer
-      config={config}
       className="aspect-auto h-[300px] w-full min-w-0 [&_.recharts-surface:focus-visible]:outline-[length:var(--focus-ring-width)] [&_.recharts-surface:focus-visible]:outline-offset-[var(--focus-ring-offset)] [&_.recharts-surface:focus-visible]:outline-[color:var(--focus-ring-color)] [&_.recharts-surface:focus-visible]:outline-solid"
       aria-label={label}
     >
@@ -63,10 +60,11 @@ export function LineChart({
             className="chart-baseline"
           />
         )}
-        <ChartTooltip
+        <Tooltip
           isAnimationActive={false}
           content={
             <ChartTooltipContent
+              config={config}
               labelFormatter={(value) => {
                 const label = typeof value === "string" || typeof value === "number" ? String(value) : "";
                 return formatX ? formatX(label) : label;
@@ -88,15 +86,15 @@ export function LineChart({
             />
           }
         />
-        {Object.keys(config).map((key, index) => (
+        {Object.entries(config).map(([key, series]) => (
           <Line
             key={key}
             dataKey={key}
             type="linear"
-            stroke={`var(--color-${key}, var(--color-chart-${(index % 5) + 1}))`}
+            stroke={series.color}
             strokeWidth={3}
             strokeDasharray={dashedSeries.includes(key) ? "8 5" : undefined}
-            dot={showPoints ? { r: 3 } : false}
+            dot={false}
             connectNulls={false}
             isAnimationActive={false}
           />
