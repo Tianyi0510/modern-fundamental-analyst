@@ -57,10 +57,11 @@ export function MemoShare({ locale }: { locale: Locale }) {
         onClick={() => {
           void copyLink();
         }}
-        className="max-w-full gap-2 text-small-body whitespace-normal"
+        title={text.copy}
+        className="min-h-11 max-w-full min-w-11 gap-2 text-small-body whitespace-normal @max-[26rem]/article-meta:px-0"
       >
         <Copy aria-hidden="true" />
-        {text.copy}
+        <span className="@max-[26rem]/article-meta:sr-only">{text.copy}</span>
       </Button>
     </Toaster>
   );

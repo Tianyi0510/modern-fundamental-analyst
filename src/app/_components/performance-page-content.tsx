@@ -227,7 +227,7 @@ export function PerformancePageContent({ locale }: { locale: Locale }) {
         </section>
         <div className={appearance["section-gray"]}>
           <section className={appearance["methodology"] + " " + appearance["shell"]}>
-            <h2>{text.methodology}</h2>
+            <h2 id="methodology">{text.methodology}</h2>
             <div className={appearance["methodology-content"]}>
               <div className={appearance["methodology-explanation"]}>{text.methodologyCopy}</div>
               <aside className={appearance["methodology-source"]}>

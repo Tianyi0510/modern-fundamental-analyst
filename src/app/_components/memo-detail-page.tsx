@@ -15,17 +15,14 @@ import { getNavigationCopy } from "@/lib/navigation-copy";
 
 const copy = {
   en: {
-    memoLabel: "Investment memo",
     languageNotice: "This article is available in English only; no translation is available.",
     disclaimerTitle: "Disclaimer",
   },
   "zh-tw": {
-    memoLabel: "投資備忘錄",
     languageNotice: "這篇備忘錄目前只提供英文版。",
     disclaimerTitle: "免責聲明",
   },
   "zh-cn": {
-    memoLabel: "投资备忘录",
     languageNotice: "这篇备忘录目前只提供英文版。",
     disclaimerTitle: "免责声明",
   },
@@ -54,21 +51,17 @@ export function MemoDetailPage({ locale, slug }: { locale: Locale; slug: string 
                 <HeadingPhrases text={memo.titlePhrases ?? memo.title} />
               </h1>
               <div className={appearance["article-meta"]}>
-                <time dateTime={memo.publishedAt}>{formatDate(memo.publishedAt, locale, locale === "en")}</time>
-                <span>{memo.readTime}</span>
-                <span>
-                  {text.memoLabel} {memo.number}
-                </span>
-                <div className="ml-auto flex justify-end compact:ml-0 compact:basis-full compact:justify-start">
-                  <MemoShare locale={locale} />
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <time dateTime={memo.publishedAt}>{formatDate(memo.publishedAt, locale, locale === "en")}</time>
+                  <span>{memo.readTime}</span>
                 </div>
+                <MemoShare locale={locale} />
               </div>
             </header>
           </div>
           <div
             className={
-              appearance["shell"] +
-              " memo-article-body pt-[var(--space-section-content)] pb-[var(--space-section-padding)]"
+              appearance["shell"] + " memo-article-body pt-[var(--space-24px)] pb-[var(--space-section-padding)]"
             }
           >
             <p className={appearance["article-lead"]}>{memo.summary}</p>

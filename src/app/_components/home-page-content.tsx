@@ -31,12 +31,13 @@ const copy = {
     viewPortfolio: "View portfolio",
     readLatest: "Read the latest investment memo",
     portfolioSnapshot: "Portfolio snapshot",
-    timeWeightedReturn: "TWRR",
-    twrNote: "Time-weighted return · reconstructed · cumulative",
-    marketValue: "Market value",
+    timeWeightedReturn: "Cumulative portfolio return",
+    twrNote: "Reconstructed time-weighted return since inception",
+    marketValue: "Holdings market value",
     holdingsUnit: "stocks and ETFs",
-    portfolioXirr: "XIRR",
-    xirrNote: "Money-weighted return · annualized",
+    portfolioXirr: "Annualized portfolio return",
+    xirrNote: "Money-weighted return (XIRR), reflecting the timing of investments",
+    methodology: "How returns are calculated",
     aboutLabel: "01 · About",
     aboutTitle: ["Investment principles and", "continuous learning"],
     aboutCopy:
@@ -74,12 +75,13 @@ const copy = {
     viewPortfolio: "查看投資組合",
     readLatest: "閱讀最新投資備忘錄",
     portfolioSnapshot: "投資組合摘要",
-    timeWeightedReturn: "TWRR",
-    twrNote: "時間加權報酬・重建值・累積",
-    marketValue: "市場價值",
+    timeWeightedReturn: "投資組合累積報酬率",
+    twrNote: "自成立以來重建的時間加權報酬率",
+    marketValue: "持股市值",
     holdingsUnit: "檔股票與 ETF",
-    portfolioXirr: "XIRR",
-    xirrNote: "資金加權報酬・年化",
+    portfolioXirr: "投資組合年化報酬率",
+    xirrNote: "資金加權報酬率（XIRR），反映資金投入的時點",
+    methodology: "報酬率如何計算",
     aboutLabel: "01 · 關於",
     aboutTitle: ["投資原則與", "持續學習"],
     aboutCopy:
@@ -117,12 +119,13 @@ const copy = {
     viewPortfolio: "查看投资组合",
     readLatest: "阅读最新投资备忘录",
     portfolioSnapshot: "投资组合摘要",
-    timeWeightedReturn: "TWRR",
-    twrNote: "时间加权回报・重建值・累计",
-    marketValue: "市场价值",
+    timeWeightedReturn: "投资组合累计回报率",
+    twrNote: "自成立以来重建的时间加权回报率",
+    marketValue: "持仓市值",
     holdingsUnit: "只股票与 ETF",
-    portfolioXirr: "XIRR",
-    xirrNote: "资金加权回报・年化",
+    portfolioXirr: "投资组合年化回报率",
+    xirrNote: "资金加权回报率（XIRR），反映资金投入的时间",
+    methodology: "回报率如何计算",
     aboutLabel: "01 · 关于",
     aboutTitle: ["投资原则与", "持续学习"],
     aboutCopy:
@@ -211,7 +214,14 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                   )}
                 </div>
               </div>
-              <dl className={appearance["metric-band"]} aria-label={text.portfolioSnapshot}>
+              <p id="home-snapshot-date" className={`mt-[var(--space-48px)] mb-4 text-small-body ${dateTextType}`}>
+                {text.asOf} <time dateTime={portfolioSnapshot.asOf}>{portfolioDate}</time>
+              </p>
+              <dl
+                className={appearance["metric-band"]}
+                aria-label={text.portfolioSnapshot}
+                aria-describedby="home-snapshot-date"
+              >
                 <PortfolioMetric
                   locale={locale}
                   tone="highlight"
@@ -241,6 +251,12 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                   note={<>{text.xirrNote}</>}
                 />
               </dl>
+              <Link
+                className="mt-4 inline-block text-small-body underline underline-offset-4"
+                href={getLocalizedPath("/performance", locale) + "#methodology"}
+              >
+                {text.methodology}
+              </Link>
             </section>
           </div>
         </div>
