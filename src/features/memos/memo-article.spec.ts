@@ -16,11 +16,23 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
       const paragraph = opening.locator("p").first();
       await expect(summary).toBeInViewport({ ratio: 1 });
       await expect(page.locator(".memo-toc button").first()).toHaveAttribute("aria-expanded", "false");
+      await expect(page.locator("h1")).toHaveCSS("font-size", "38px");
+      await expect(opening.locator("h2")).toHaveCSS("font-size", "21px");
+      await expect(opening.locator("h3").first()).toHaveCSS("font-size", "16px");
+      await expect(opening.locator("h3").first()).toHaveCSS("font-weight", "700");
       await expect(opening.locator("h2")).toBeInViewport({ ratio: 1 });
       await expect(paragraph).toHaveCSS("font-size", "16px");
       await expect(paragraph).toHaveCSS("line-height", "24px");
-      const bounds = (await paragraph.boundingBox())!;
-      expect(bounds.y + 24).toBeLessThanOrEqual(viewport.height);
+      const firstLine = await paragraph.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const line = range.getClientRects()[0]!;
+        return { top: line.top, bottom: line.bottom, left: line.left, right: line.right };
+      });
+      expect(firstLine.top).toBeGreaterThanOrEqual(0);
+      expect(firstLine.bottom).toBeLessThanOrEqual(viewport.height);
+      expect(firstLine.left).toBeGreaterThanOrEqual(0);
+      expect(firstLine.right).toBeLessThanOrEqual(viewport.width);
       expect(await page.evaluate(() => window.scrollY)).toBe(0);
     }
   });
@@ -84,7 +96,7 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
       for (const gap of entryGaps) expect(gap).toBeCloseTo(paragraphGap, 1);
       await expect(hero.locator("h1")).toHaveCSS(
         "font-size",
-        !prefix && width <= 430 ? "38px" : width < 800 ? "51px" : width < 1200 ? "67px" : "90px",
+        width <= 430 ? "38px" : width < 800 ? "51px" : width < 1200 ? "67px" : "90px",
       );
       await expect(hero.locator("h1")).toHaveCSS("margin-block-start", "0px");
       await expect(hero.locator("h1")).toHaveCSS("margin-block-end", "24px");

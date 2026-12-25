@@ -106,7 +106,7 @@ test("narrow English heroes keep fitting words intact without overflow", { tag: 
 for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
   test(`${prefix || "English"} mobile headings keep phrases together`, { tag: "@mobile" }, async ({ page }) => {
     await page.goto(`${prefix}/about`);
-    for (const [width, englishSize] of [
+    for (const [width, size] of [
       [320, 38],
       [374, 38],
       [375, 38],
@@ -115,7 +115,7 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
       [390, 38],
     ] as const) {
       await page.setViewportSize({ width, height: 844 });
-      await expect(page.locator("h1")).toHaveCSS("font-size", `${prefix ? 51 : englishSize}px`);
+      await expect(page.locator("h1")).toHaveCSS("font-size", `${size}px`);
     }
     await page.evaluate(() => document.fonts.ready);
     if (prefix) {

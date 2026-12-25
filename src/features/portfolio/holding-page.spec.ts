@@ -143,7 +143,7 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
             contained: title.right <= row.right + 1 && action.right <= row.right + 1,
           };
         });
-        expect(result.size, path).toBe(!prefix && width <= 430 ? "38px" : "51px");
+        expect(result.size, path).toBe(width <= 430 ? "38px" : "51px");
         expect(result.lines, path).toBe(1);
         expect(result.contained, path).toBe(true);
         expect(result.fits ? result.sameRow : result.nextRow, path + " at " + width).toBe(true);

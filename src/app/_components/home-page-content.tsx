@@ -185,7 +185,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="@container/financial-summary [@media(max-width:430px)]:[&:lang(en)]:[--font-size-large-headline:var(--font-size-small-headline)]"
+        className="@container/financial-summary [@media(max-width:430px)]:[--font-size-large-headline:var(--font-size-small-headline)]"
       >
         <div className={appearance["home-opening"]}>
           <div className={appearance["hero-band"]}>

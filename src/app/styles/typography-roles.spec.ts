@@ -136,9 +136,9 @@ for (const viewport of [viewports[0], viewports[2]]) {
   );
 }
 
-function expectedSize(role: Role, width: number, prefix: string) {
-  if (role === "homeCardTitle" && !prefix && width <= 430) return 21;
-  if (role === "largeHeadline" && !prefix && width <= 430) return 28;
+function expectedSize(role: Role, width: number) {
+  if (role === "homeCardTitle" && width <= 430) return 21;
+  if (role === "largeHeadline" && width <= 430) return 28;
   return treatments[role][width < 800 ? 0 : width < 1200 ? 1 : 2];
 }
 function expectedRhythm(role: Role) {
@@ -245,9 +245,8 @@ for (const viewport of viewports) {
 
           for (const [role, values] of observed) {
             const expectedFontSize = expectedSize(
-              role === "pageDisplay" && (prefix || viewport.width > 430) ? "largeDisplay" : role,
+              role === "pageDisplay" && viewport.width > 430 ? "largeDisplay" : role,
               viewport.width,
-              prefix,
             );
 
             for (const sample of values) {

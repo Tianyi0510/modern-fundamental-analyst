@@ -57,7 +57,7 @@ for (const { prefix, language, locale, retry, error } of variants) {
       const size = await page.locator("main h1").evaluate((el) => getComputedStyle(el).fontSize);
       await expect(page.locator(".home-about h2")).toHaveCSS(
         "font-size",
-        width === 430 && !prefix ? "28px" : width < 800 ? "38px" : width < 1200 ? "51px" : "67px",
+        width === 430 ? "28px" : width < 800 ? "38px" : width < 1200 ? "51px" : "67px",
       );
       const response = await page.goto(`${prefix}/unknown-review-path`);
       expect(response?.status()).toBe(404);
@@ -211,7 +211,7 @@ for (const { prefix, language, locale, retry, error } of variants) {
         await page.setViewportSize({ width, height: 900 });
         await expect(page.locator("main h1")).toHaveCSS(
           "font-size",
-          width === 430 && !prefix ? "38px" : width < 800 ? "51px" : width < 1200 ? "67px" : "90px",
+          width === 430 ? "38px" : width < 800 ? "51px" : width < 1200 ? "67px" : "90px",
         );
       }
       await expect(page.locator("main")).not.toContainText("private-test-rendering-failure");

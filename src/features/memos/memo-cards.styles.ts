@@ -9,7 +9,7 @@ export const appearance = {
   header: "flex items-center justify-between gap-6 pt-[var(--card-spacing)] text-large-label",
   content: " pt-[var(--space-48px)] pb-[var(--space-32px)]",
   title:
-    "mb-[var(--space-heading-prose)] text-large-title text-balance [@media(max-width:430px)]:[&:is(h3):lang(en)]:text-medium-title",
+    "mb-[var(--space-heading-prose)] text-large-title text-balance [@media(max-width:430px)]:[&:is(h3)]:text-medium-title",
   description: "text-small-body text-[var(--text-secondary)]",
   footer:
     "mt-auto mx-[var(--card-spacing)] border-[var(--border-subtle)] bg-transparent px-0 pt-[var(--space-16px)] pb-[var(--card-spacing)] text-small-body",

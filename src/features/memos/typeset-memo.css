@@ -98,7 +98,6 @@
     }
 
     .memo-article-header h1 {
-      font-size: var(--font-size-small-headline);
       margin-bottom: var(--space-8px);
     }
 
@@ -121,6 +120,14 @@
 
     .memo-toc > button {
       padding-block: var(--space-4px);
+    }
+
+    .article-body h2 {
+      font-size: var(--font-size-medium-title);
+    }
+
+    .article-body h3 {
+      font-size: var(--font-size-large-label);
     }
 
     .memo-section:first-child > h2 {

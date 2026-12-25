@@ -1,1 +1,1 @@
-export const pageTitleType = "text-large-display [@media(max-width:430px)]:[&:lang(en)]:text-small-display";
+export const pageTitleType = "text-large-display [@media(max-width:430px)]:text-small-display";
