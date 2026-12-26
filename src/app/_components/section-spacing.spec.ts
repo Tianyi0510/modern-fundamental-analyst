@@ -251,7 +251,7 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
       const links = actions.getByRole("link");
       const first = (await links.nth(0).boundingBox())!;
       const second = (await links.nth(1).boundingBox())!;
-      const summary = (await page.locator("#home-snapshot-date").boundingBox())!;
+      const summary = (await page.locator(".metric-band").boundingBox())!;
       if (second.y >= first.y + first.height) {
         expect(second.y - first.y - first.height).toBeCloseTo(16, 1);
       } else {

@@ -8,7 +8,12 @@ import { PageHero } from "@/components/page-hero";
 import { SiteHeader } from "@/components/site-header/site-header";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { holdingPath } from "@/features/portfolio/holding-path";
-import { portfolioHoldings, portfolioSnapshot, getHoldingWeight } from "@/features/portfolio/portfolio";
+import {
+  portfolioHoldings,
+  portfolioSnapshot,
+  getHoldingWeight,
+  getPositionValue,
+} from "@/features/portfolio/portfolio";
 import { getHoldingCostPerShare, getHoldingReturn } from "@/features/portfolio/portfolio-calculations";
 import { portfolioMonthlyValuations } from "@/features/portfolio/portfolio-detail";
 import { PortfolioMetric } from "@/features/portfolio/portfolio-metric";
@@ -103,7 +108,9 @@ export function HoldingPage({ locale, slug }: { locale: Locale; slug: string }) 
     const prices: Readonly<Record<string, number>> = month.prices;
     const quantity = quantities[symbol];
     const close = prices[symbol];
-    return quantity && close !== undefined ? [{ date: month.date, quantity, close }] : [];
+    return quantity && close !== undefined
+      ? [{ date: month.date, quantity, close, value: getPositionValue(month, symbol) }]
+      : [];
   });
   const oldest = history.at(-1);
   const latest = history[0];
@@ -208,14 +215,14 @@ export function HoldingPage({ locale, slug }: { locale: Locale; slug: string }) 
               </TableRow>
             </TableHeader>
             <TableBody>
-              {history.map(({ date, quantity, close }) => (
+              {history.map(({ date, quantity, close, value }) => (
                 <TableRow key={date}>
                   <TableHead scope="row" className="font-normal">
                     <time dateTime={date}>{formatDate(date, locale, true)}</time>
                   </TableHead>
                   <TableCell className="text-right">{formatShares(quantity)}</TableCell>
                   <TableCell className="text-right">{formatUsd(close)}</TableCell>
-                  <TableCell className="text-right font-bold">{formatUsd(quantity * close)}</TableCell>
+                  <TableCell className="text-right font-bold">{formatUsd(value)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

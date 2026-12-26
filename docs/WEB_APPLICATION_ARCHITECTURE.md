@@ -561,7 +561,7 @@ The portfolio feature owns financial data, sources, calculations and monthly acc
 
 #### Workspace Data
 
-`src/features/portfolio/portfolio-detail.ts` records 91 purchase lots with fees, SPY adjusted prices by applied trading date, 130 cash events, three corporate actions and 23 month-end position, price and XIRR snapshots.
+`src/features/portfolio/portfolio-detail.ts` records 91 purchase lots with fees, SPY adjusted prices by applied trading date, 130 cash events, three corporate actions and 24 month-end position, price and XIRR snapshots.
 
 - Amounts and prices use USD; dates use `YYYY-MM-DD`.
 - Dividends are positive; withholding tax and financing interest are negative.
@@ -570,13 +570,13 @@ The portfolio feature owns financial data, sources, calculations and monthly acc
 
 `src/features/portfolio/portfolio.ts` derives holdings, cost basis, income, value and return history. Simulated SPY units and values are calculated only in `portfolio.test.mjs` to reconcile the stored benchmark XIRRs; application consumers use the published benchmark returns. Home, Portfolio and Performance share this module. No database or separate processing service is required.
 
-Each current holding has a statically generated `/portfolio/[symbol]` page in all three locales. Lowercase ticker paths preserve punctuation such as `brk.b`. Home, the sortable holdings table and the sitemap use the same [holding path helper](../src/features/portfolio/holding-path.ts). The localized routes compose the [holding page](../src/app/_components/holding-page.tsx) from the portfolio snapshot, month-end valuations and research profile. For each positive month-end position with a closing price, the page calculates market value as shares × closing price and orders the records newest first. The sitemap includes each localized URL with its language alternates.
+Each current holding has a statically generated `/portfolio/[symbol]` page in all three locales. Lowercase ticker paths preserve punctuation such as `brk.b`. Home, the sortable holdings table and the sitemap use the same [holding path helper](../src/features/portfolio/holding-path.ts). The localized routes compose the [holding page](../src/app/_components/holding-page.tsx) from the portfolio snapshot, month-end valuations and research profile. For each positive month-end position with a closing price, the page uses the reported position value when a fractional share creates a rounding difference, otherwise calculates shares × closing price and orders the records newest first. The sitemap includes each localized URL with its language alternates.
 
 Maintain issuer and fund profiles in `src/features/portfolio/holding-research.ts`. For companies, match annual USD revenue and net cash from operating activities to the linked 10-K accession and fiscal period in SEC Company Facts. Use consolidated revenue when the filing also reports narrower sales categories. Match total assets to the balance sheet date in that same filing. Take the SIC code and industry description from the SEC issuer profile. Use the same filing for prior-year comparable revenue and earnings attributable to common shareholders. Calculate revenue growth and operating cash flow as a share of revenue from these annual figures. Link the company’s investor relations website. Record the filing date separately from the portfolio valuation date. For ETFs, verify the expense ratio, inception date and investment strategy against the linked issuer fact sheet for the stated period. Add a profile when adding a holding.
 
 The latest month-end valuation defines `asOf`. Exclude later purchases and cash events from the snapshot. Include a simulated SPY purchase only after both its transaction and applied price dates. Preparing future records must not change the published snapshot.
 
-The 2026-10-31 snapshot has 18 holdings and 23 monthly observations: USD 121,085.13 in stocks and ETFs and USD 120,138.51 in simulated SPY.
+The 2026-11-30 snapshot has 18 holdings and 24 monthly observations. Stocks and ETFs total USD 113,225.53 and simulated SPY totals USD 116,513.94.
 
 XIRR and TWR use the same boundary:
 
@@ -592,18 +592,20 @@ Performance shows reconstructed cumulative TWR versus SPY total return and since
 
 The September and October snapshots were reconciled to their monthly brokerage statements on 2026-10-05 and 2026-11-05, respectively.
 
-| Item                                      | September 2026 | October 2026 |
-| ----------------------------------------- | -------------: | -----------: |
-| Positions at month-end                    |             18 |           18 |
-| Stocks and ETFs at month-end (USD)        |     127,533.11 |   121,085.13 |
-| Dividend and withholding-tax events       |             16 |            6 |
-| Net dividend income for the month (USD)   |         117.79 |        16.98 |
-| Cumulative net dividends (USD)            |         644.48 |       661.46 |
-| Cumulative financing interest (USD)       |          85.75 |        85.75 |
-| Since-inception annualized portfolio XIRR |         24.43% |       18.34% |
-| Since-inception annualized SPY XIRR       |         19.26% |       17.22% |
+| Item                                      | September 2026 | October 2026 | November 2026 |
+| ----------------------------------------- | -------------: | -----------: | ------------: |
+| Positions at month-end                    |             18 |           18 |            18 |
+| Stocks and ETFs at month-end (USD)        |     127,533.11 |   121,085.13 |    113,225.53 |
+| Dividend and withholding-tax events       |             16 |            6 |             0 |
+| Net dividend income for the month (USD)   |         117.79 |        16.98 |          0.00 |
+| Cumulative net dividends (USD)            |         644.48 |       661.46 |        661.46 |
+| Cumulative financing interest (USD)       |          85.75 |        85.75 |         85.75 |
+| Since-inception annualized portfolio XIRR |         24.43% |       18.34% |        12.03% |
+| Since-inception annualized SPY XIRR       |         19.26% |       17.22% |        13.80% |
 
 September had no listed purchases, sales, deposits, withdrawals or interest charges. The October 31 snapshot uses the October 30 U.S. trading close.
+
+The 2026-11-30 statement was reconciled on 2026-12-26. All 18 quantities matched October and the statement listed no trades, dividends, tax or interest. The broker reported USD 4,500.22 for 29.5 NVDA shares at USD 152.55. The November record preserves this cent amount in `reportedValues` for both the portfolio and position history.
 
 XIRR was calculated independently from dated purchase costs, signed cash events and terminal stock value.
 
@@ -618,6 +620,8 @@ To extend the frozen August basis, chain their ratio:
 The result is a rebased calculation price, not September's quoted close. Simulated units remain 158.5991478936601; value is USD 121,237.01298784906 and annualized XIRR is 19.264638392858824%.
 
 Future extensions must use same-vintage adjusted-price ratios. Do not combine a newly adjusted endpoint with unchanged purchase prices without rebasing. This correction replaced rounded Stock Analysis inputs and increased September benchmark XIRR by about 0.00000494 percentage point. August and earlier observations, and displayed September value/XIRR (USD 121,237.01 and 19.26%), are unchanged.
+
+For November, the [Yahoo Finance chart endpoint](https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1793318400&period2=1796169600&interval=1d) supplied 20 U.S. sessions per ticker on 2026-12-26. Use each position symbol in the endpoint, mapping BRK.B to BRK-B. All closing prices matched the October and November statements to the cent. Link each SPY adjusted close to the published October 30 basis using the same batch. The November 30 to October 30 ratio is 730.5382080078125 / 753.26409912109375. Apply it separately to the October XIRR and TWR bases.
 
 #### Historical Price Sources
 
@@ -640,12 +644,12 @@ Each month records the applied U.S. trading date, which precedes the calendar mo
 
 #### Reconstructed Time-weighted Return
 
-`portfolio-closing-marks.ts` contains 473 daily/event-date marks and 7,166 held-position prices for 2024-12-30 through 2026-10-31. The October extension uses Yahoo Finance chart data retrieved on 2026-11-05, linked at the September close.
+`portfolio-closing-marks.ts` contains 493 daily/event-date marks and 7,526 held-position prices for 2024-12-30 through 2026-11-30. The October extension uses Yahoo Finance chart data retrieved on 2026-11-05, linked at the September close.
 
 - Use split-adjusted **close**, not dividend-adjusted close; the cash ledger records dividends and tax separately.
 - Multiply VGT prices before its 2026-04-21 split by eight to match contemporaneous share counts.
 - Use the preceding U.S. trading close for non-trading dates, retaining the applied date.
-- Reconcile all 23 month-end stock valuations within USD 0.011.
+- Reconcile all 24 month-end stock valuations within USD 0.011.
 
 Keep broker files and account identifiers outside the repository.
 
@@ -670,12 +674,12 @@ Stop on missing event/position prices, unvalued transfers or invalid ordering. T
 
 Server-only `portfolio-twr.ts` exports period valuations, monthly returns and the latest summary. Never bundle the historical price table into client code.
 
-For October 2026, cumulative portfolio TWR is 31.30%, the linked monthly return is −5.04%, and SPY cumulative total return is 31.00%. SPY cumulative TWR links dividend-adjusted prices from the first purchase date. The October series joins the previous series at the September 30 close and excludes simulated purchase fees. This index comparison differs from the same-investment-date XIRR simulation. Published XIRRs and their frozen price basis remain unchanged.
+For November 2026, cumulative portfolio TWR is 22.77%, the linked monthly return is −6.49%, and SPY cumulative total return is 27.05%. SPY cumulative TWR links dividend-adjusted prices from the first purchase date. The November series joins the previous series at the October 30 close and excludes simulated purchase fees. This index comparison differs from the same-investment-date XIRR simulation. Published XIRRs and their frozen price basis remain unchanged.
 
 | Location                          | Return shown                                                                                                   |
 | --------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Home and Performance summaries    | Reconstructed cumulative portfolio TWRR, not annualized                                                        |
-| Portfolio summary and table Total | Cost-basis total return: 26.17% for October 2026                                                               |
+| Portfolio summary and table Total | Cost-basis total return: 18.02% for November 2026                                                              |
 | Home performance bars             | Since-inception annualized XIRR for the portfolio and simulated SPY, on a shared linear scale through zero     |
 | Individual holdings               | Position-level cost-basis return                                                                               |
 | Performance charts                | Full cumulative TWR and annualized XIRR comparisons, each with a monthly table; no second set of summary cards |

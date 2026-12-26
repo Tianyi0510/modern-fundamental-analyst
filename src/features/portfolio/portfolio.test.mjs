@@ -31,7 +31,7 @@ function calculateXirr(date, terminalValue) {
   return ((lower + upper) / 2) * 100;
 }
 
-test("October portfolio XIRR reconciles with dated cash flows without revising September", () => {
+test("November portfolio XIRR reconciles with dated cash flows without revising September or October", () => {
   const latest = portfolioMonthlyValuations.at(-1);
   const day = (date) => Date.parse(`${date}T00:00:00Z`) / 86400000;
   const origin = day(portfolioPurchases[0].date);
@@ -50,26 +50,32 @@ test("October portfolio XIRR reconciles with dated cash flows without revising S
     0,
   );
   assert.ok(Math.abs(residual) < 0.0001, "Stored XIRR must zero the dated cash-flow NPV");
-  const september = portfolioMonthlyValuations.at(-2);
+  const october = portfolioMonthlyValuations.at(-2);
+  assert.equal(october.date, "2026-10-31");
+  assert.equal(october.stockValue, 121085.13);
+  assert.equal(october.portfolioXirr, 18.336879927491545);
+  assert.equal(october.benchmarkXirr, 17.224003098199436);
+  const september = portfolioMonthlyValuations.at(-3);
   assert.equal(september.date, "2026-09-30");
   assert.equal(september.stockValue, 127533.11);
   assert.equal(september.portfolioXirr, 24.426811448224484);
   assert.equal(september.benchmarkXirr, 19.264638392858824);
 });
 
-test("published October snapshot retains verified values and income", () => {
-  assert.equal(portfolioSnapshot.asOf, "2026-10-31");
+test("published November snapshot retains verified values and income", () => {
+  assert.equal(portfolioSnapshot.asOf, "2026-11-30");
   assert.equal(portfolioHoldings.length, 18);
-  assert.ok(Math.abs(portfolioSnapshot.marketValue - 121085.13) < 0.001);
+  assert.ok(Math.abs(portfolioSnapshot.marketValue - 113225.53) < 0.001);
   assert.ok(Math.abs(portfolioSnapshot.costBasis - 96425.3742) < 0.001);
-  const expectedReturn = ((121085.13 - 96425.3742 + 661.46 - 85.75) / 96425.3742) * 100;
+  const expectedReturn = ((113225.53 - 96425.3742 + 661.46 - 85.75) / 96425.3742) * 100;
   assert.ok(Math.abs(portfolioSnapshot.totalReturn - expectedReturn) < 1e-9);
-  assert.equal(portfolioHoldings.find((row) => row.symbol === "PYPL").price, 57.01);
+  assert.equal(portfolioHoldings.find((row) => row.symbol === "PYPL").price, 59.16);
+  assert.equal(portfolioHoldings.find((row) => row.symbol === "NVDA").marketValue, 4500.22);
 });
 
 test("future transactions and cash events do not change the published snapshot", async () => {
   portfolioPurchases.push({
-    date: "2026-11-01",
+    date: "2026-12-01",
     symbol: "PYPL",
     shares: 1,
     unitPrice: 100,
@@ -77,8 +83,8 @@ test("future transactions and cash events do not change the published snapshot",
     fees: 1.99,
     spyPriceDate: "2026-09-30",
   });
-  portfolioCashEvents.push({ date: "2026-11-01", symbol: "PYPL", kind: "dividend", amount: 100 });
-  portfolioCashEvents.push({ date: "2026-11-01", kind: "financingInterest", amount: -10 });
+  portfolioCashEvents.push({ date: "2026-12-01", symbol: "PYPL", kind: "dividend", amount: 100 });
+  portfolioCashEvents.push({ date: "2026-12-01", kind: "financingInterest", amount: -10 });
   try {
     const withFutureInputs = await import("./portfolio.ts?future-inputs");
     assert.deepEqual(withFutureInputs.portfolioSnapshot, portfolioSnapshot);
@@ -93,7 +99,7 @@ test("future transactions and cash events do not change the published snapshot",
 });
 
 test("monthly XIRR history preserves unavailable periods and matches the latest snapshot", () => {
-  assert.equal(portfolioMonthlyReturns.length, 23);
+  assert.equal(portfolioMonthlyReturns.length, 24);
   assert.equal(portfolioMonthlyReturns[0].date, "2024-12-31");
   assert.equal(portfolioMonthlyReturns[0].portfolioXirr, null);
   assert.equal(portfolioMonthlyReturns[0].benchmarkXirr, null);
@@ -209,8 +215,8 @@ test("monthly simulated SPY holdings and XIRRs reconcile", () => {
   const latest = observations.at(-1);
   const valuation = portfolioMonthlyValuations.at(-1);
   assert.ok(Math.abs(latest.units - 158.5991478936601) < 0.000001);
-  assert.ok(Math.abs(latest.value - 120138.50925966438) < 0.01);
-  // Yahoo Finance adjusted closes retrieved 2026-11-05, rebased onto the frozen September series.
-  assert.ok(Math.abs(valuation.spyAdjustedClose - 757.4978230035424) < 1e-9);
-  assert.ok(Math.abs(portfolioSnapshot.benchmarkXirr - 17.224003098199436) < 1e-9);
+  assert.ok(Math.abs(latest.value - 116513.94427225464) < 0.01);
+  // Yahoo Finance adjusted closes retrieved 2026-12-26, rebased onto the frozen October series.
+  assert.ok(Math.abs(valuation.spyAdjustedClose - 734.6442009283469) < 1e-9);
+  assert.ok(Math.abs(portfolioSnapshot.benchmarkXirr - 13.799346277057396) < 1e-9);
 });

@@ -71,7 +71,7 @@ for (const [prefix, hint] of [
       node.scrollLeft = node.scrollWidth;
     });
     expect(await region.evaluate((node) => node.scrollLeft + node.clientWidth >= node.scrollWidth - 1)).toBe(true);
-    await expect(card.locator("strong")).toHaveText("$121,085.13");
+    await expect(card.locator("strong")).toHaveText("$113,225.53");
     await enlarged.evaluate((el) => el.parentNode?.removeChild(el));
     // A 390px window with a classic scrollbar has about 375px of usable width.
     await page.setViewportSize({ width: 375, height: 900 });

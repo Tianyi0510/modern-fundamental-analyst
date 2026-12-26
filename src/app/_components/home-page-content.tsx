@@ -31,13 +31,12 @@ const copy = {
     viewPortfolio: "View portfolio",
     readLatest: "Read the latest investment memo",
     portfolioSnapshot: "Portfolio snapshot",
-    timeWeightedReturn: "Cumulative portfolio return",
-    twrNote: "Reconstructed time-weighted return since inception",
-    marketValue: "Holdings market value",
+    timeWeightedReturn: "TWRR",
+    twrNote: "Time-weighted return · reconstructed · cumulative",
+    marketValue: "Market value",
     holdingsUnit: "stocks and ETFs",
-    portfolioXirr: "Annualized portfolio return",
-    xirrNote: "Money-weighted return (XIRR), reflecting the timing of investments",
-    methodology: "How returns are calculated",
+    portfolioXirr: "XIRR",
+    xirrNote: "Money-weighted return · annualized",
     aboutLabel: "01 · About",
     aboutTitle: ["Investment principles and", "continuous learning"],
     aboutCopy:
@@ -55,7 +54,6 @@ const copy = {
     portfolioName: "Portfolio",
     performanceCopy: (benchmarkReturn: string) =>
       `Portfolio XIRR, versus ${benchmarkReturn} for ${portfolioSnapshot.benchmark} over the same cash-flow period.`,
-    asOf: "As of",
     viewPerformance: "Track portfolio performance",
     memosLabel: "04 · Investment memos",
     memosTitle: ["Published investment research", "with accountability"],
@@ -75,13 +73,12 @@ const copy = {
     viewPortfolio: "查看投資組合",
     readLatest: "閱讀最新投資備忘錄",
     portfolioSnapshot: "投資組合摘要",
-    timeWeightedReturn: "投資組合累積報酬率",
-    twrNote: "自成立以來重建的時間加權報酬率",
-    marketValue: "持股市值",
+    timeWeightedReturn: "TWRR",
+    twrNote: "時間加權報酬・重建值・累積",
+    marketValue: "市場價值",
     holdingsUnit: "檔股票與 ETF",
-    portfolioXirr: "投資組合年化報酬率",
-    xirrNote: "資金加權報酬率（XIRR），反映資金投入的時點",
-    methodology: "報酬率如何計算",
+    portfolioXirr: "XIRR",
+    xirrNote: "資金加權報酬・年化",
     aboutLabel: "01 · 關於",
     aboutTitle: ["投資原則與", "持續學習"],
     aboutCopy:
@@ -99,7 +96,6 @@ const copy = {
     portfolioName: "投資組合",
     performanceCopy: (benchmarkReturn: string) =>
       `投資組合 XIRR；相同現金流期間的 ${portfolioSnapshot.benchmark} 為 ${benchmarkReturn}。`,
-    asOf: "截至",
     viewPerformance: "追蹤投資組合績效",
     memosLabel: "04 · 投資備忘錄",
     memosTitle: ["公開投資研究，", ["為自己的", "判斷負責"]],
@@ -119,13 +115,12 @@ const copy = {
     viewPortfolio: "查看投资组合",
     readLatest: "阅读最新投资备忘录",
     portfolioSnapshot: "投资组合摘要",
-    timeWeightedReturn: "投资组合累计回报率",
-    twrNote: "自成立以来重建的时间加权回报率",
-    marketValue: "持仓市值",
+    timeWeightedReturn: "TWRR",
+    twrNote: "时间加权回报・重建值・累计",
+    marketValue: "市场价值",
     holdingsUnit: "只股票与 ETF",
-    portfolioXirr: "投资组合年化回报率",
-    xirrNote: "资金加权回报率（XIRR），反映资金投入的时间",
-    methodology: "回报率如何计算",
+    portfolioXirr: "XIRR",
+    xirrNote: "资金加权回报・年化",
     aboutLabel: "01 · 关于",
     aboutTitle: ["投资原则与", "持续学习"],
     aboutCopy:
@@ -143,7 +138,6 @@ const copy = {
     portfolioName: "投资组合",
     performanceCopy: (benchmarkReturn: string) =>
       `投资组合 XIRR；相同现金流期间的 ${portfolioSnapshot.benchmark} 为 ${benchmarkReturn}。`,
-    asOf: "截至",
     viewPerformance: "追踪投资组合业绩",
     memosLabel: "04 · 投资备忘录",
     memosTitle: ["公开投资研究，", ["为自己的", "判断负责"]],
@@ -214,14 +208,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                   )}
                 </div>
               </div>
-              <p id="home-snapshot-date" className={`mt-[var(--space-48px)] mb-4 text-small-body ${dateTextType}`}>
-                {text.asOf} <time dateTime={portfolioSnapshot.asOf}>{portfolioDate}</time>
-              </p>
-              <dl
-                className={appearance["metric-band"]}
-                aria-label={text.portfolioSnapshot}
-                aria-describedby="home-snapshot-date"
-              >
+              <dl className={appearance["metric-band"]} aria-label={text.portfolioSnapshot}>
                 <PortfolioMetric
                   locale={locale}
                   tone="highlight"
@@ -251,12 +238,6 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                   note={<>{text.xirrNote}</>}
                 />
               </dl>
-              <Link
-                className="mt-4 inline-block text-small-body underline underline-offset-4"
-                href={getLocalizedPath("/performance", locale) + "#methodology"}
-              >
-                {text.methodology}
-              </Link>
             </section>
           </div>
         </div>
@@ -392,7 +373,7 @@ export function HomePageContent({ locale }: { locale: Locale }) {
                 </div>
                 <p>{text.performanceCopy(benchmarkReturn)}</p>
                 <small className={dateTextType}>
-                  {text.asOf} <time dateTime={portfolioSnapshot.asOf}>{portfolioDate}</time> · {text.updatedMonthly}
+                  <time dateTime={portfolioSnapshot.asOf}>{portfolioDate}</time> · {text.updatedMonthly}
                   {locale === "en" ? "." : "。"}
                 </small>
                 <ButtonLink
