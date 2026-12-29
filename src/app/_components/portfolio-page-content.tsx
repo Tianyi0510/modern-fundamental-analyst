@@ -1,3 +1,4 @@
+import { dateTextType } from "@/components/editorial-type";
 import { portfolioTwrSnapshot } from "@/features/portfolio/portfolio-twr";
 import { PortfolioMetric } from "@/features/portfolio/portfolio-metric";
 import { HeadingPhrases } from "@/components/heading-phrases";
@@ -145,7 +146,7 @@ export function PortfolioPageContent({ locale }: { locale: Locale }) {
           intro={
             <>
               <p>{text.intro}</p>
-              <small className={appearance["date-text"]}>
+              <small className={dateTextType}>
                 {isChinese ? "截至 " : "As of "}
                 <time dateTime={portfolioSnapshot.asOf}>{asOf}</time>
                 {isChinese ? " · 每月更新" : " · Updated monthly"}
@@ -157,6 +158,7 @@ export function PortfolioPageContent({ locale }: { locale: Locale }) {
             <PortfolioMetric
               locale={locale}
               tone="plain"
+              className="[&_.kpi-value]:@container/market-value compact:@max-[322px]/market-value:[&_.kpi-value_strong]:text-small-display"
               label={<>{text.marketValue}</>}
               value={<>{formatUsd(portfolioSnapshot.marketValue)}</>}
               note={<>{text.currency}</>}

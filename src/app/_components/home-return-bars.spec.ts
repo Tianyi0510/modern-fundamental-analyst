@@ -63,3 +63,16 @@ for (const width of [1440, 834, 390, 320]) {
     }
   });
 }
+
+test("Home uses distinct Portfolio and SPY series colors in both themes", { tag: "@mobile" }, async ({ page }) => {
+  await page.goto("/");
+  const bars = page.locator(".bar-value");
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    await expect(bars.nth(0)).toHaveCSS(
+      "background-color",
+      colorScheme === "light" ? "rgb(13, 40, 139)" : "rgb(125, 203, 250)",
+    );
+    await expect(bars.nth(1)).toHaveCSS("background-color", "rgb(61, 138, 247)");
+  }
+});

@@ -9,7 +9,7 @@ for (const { prefix, label, note } of [
     for (const path of ["/", "/performance"]) {
       await page.goto(`${prefix}${path}`);
       const metric = page.getByRole("main").getByRole("term").filter({ hasText: label }).locator("..");
-      await expect(metric.locator("strong")).toHaveText("+31.30%");
+      await expect(metric.locator("strong")).toHaveText("+22.77%");
       await expect(metric.locator("small")).toHaveText(note);
       const xirrNote =
         prefix === "/zh-tw"
@@ -20,6 +20,9 @@ for (const { prefix, label, note } of [
       await expect(page.locator(path === "/" ? ".metric-band" : ".performance-summary")).toContainText(xirrNote);
       if (path === "/") {
         await expect(page.locator(".metric-band dt").last()).toHaveText("XIRR");
+        await expect(page.locator(".metric-band strong")).toHaveText(["+22.77%", "$113,226", "+12.03%"]);
+        await expect(page.locator(".hero time, .hero a[href$='#methodology']")).toHaveCount(0);
+        await expect(page.locator("main")).not.toContainText(/As of|截至/);
         const latest = page
           .locator(".hero")
           .getByRole("link", { name: /Read the latest investment memo|閱讀最新投資備忘錄|阅读最新投资备忘录/ });

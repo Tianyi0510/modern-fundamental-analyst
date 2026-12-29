@@ -115,7 +115,7 @@ English routes have no prefix; Chinese routes use `/zh-tw` and `/zh-cn`. The `(e
 
 Portfolio and memo data live in their features. Redis coordinates reader services; it is not the published research data source. Copy stays with its page or component and follows the [content design workflow](docs/DESIGN_SYSTEM.md#content-design-workflow).
 
-The [Design System](docs/DESIGN_SYSTEM.md#architecture-and-reference-ownership) assigns responsibilities to five layers: visual style, Fluent 2 foundations, UX guidance, shadcn/ui components and Base UI primitives. Web standards take precedence. Each reference governs only its assigned domain.
+The [Design System](docs/DESIGN_SYSTEM.md#architecture-and-reference-ownership) assigns responsibilities across five layers — design style, Fluent 2 design tokens, UX guidelines, shadcn/ui and Lucide components, and Base UI interaction primitives. Web standards take precedence. Each reference governs only its assigned domain.
 
 The site retains its approved colors, Perfect Fourth typography and Swiss Grid / Editorial Layout. Use the ten Primitive Colors first; add only necessary Fluent default functional values. The Design System defines tokens, component mappings, responsive exceptions and copy conventions.
 

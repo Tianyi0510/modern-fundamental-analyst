@@ -9,8 +9,6 @@ export const appearance = {
     "about-section @max-[56rem]/about-page:grid-cols-1 @max-[56rem]/about-page:gap-[var(--space-heading-content)] data-after-hero:py-[var(--space-section-padding)] [padding:var(--space-section-padding)_0] grid grid-cols-1 min-[1101px]:@min-[56rem]/about-page:grid-cols-[var(--grid-columns)] min-[1101px]:@min-[56rem]/about-page:[&>h2]:[grid-column:1/6] min-[1101px]:@min-[56rem]/about-page:[&>.about-copy]:[grid-column:6/-1] [column-gap:var(--grid-column-gap)] [row-gap:var(--space-section-content)] [@media((max-width:_800px))]:[grid-template-columns:minmax(0,_1fr)] [@media((max-width:_800px))]:[padding:var(--space-section-padding)_0] [@media((max-width:_800px))]:[gap:var(--space-heading-content)]",
   "about-section-heading":
     "about-section-heading self-start m-0 text-small-headline normal-case text-balance text-brand compact:[overflow-wrap:anywhere]",
-  "section-number":
-    "section-number [margin:0] [color:var(--text-secondary)] [font-family:var(--font-ui)] text-large-label [text-transform:none] [.intro_&]:[grid-column:1_/_-1]",
   "about-section-label":
     "about-section-label col-span-full [margin:0] inline-flex [align-items:baseline] [gap:var(--space-4px)] [&_>_span:first-child]:[min-width:2ch] [&_>_span:first-child]:[font-variant-numeric:tabular-nums] [@media((max-width:_800px))]:[flex-wrap:wrap]",
   "about-copy":

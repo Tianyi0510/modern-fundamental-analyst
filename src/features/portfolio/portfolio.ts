@@ -9,8 +9,6 @@ import {
   portfolioPurchases,
 } from "@/features/portfolio/portfolio-detail";
 
-export type { PortfolioHolding } from "@/features/portfolio/portfolio-calculations";
-
 const latestValuation = portfolioMonthlyValuations.at(-1);
 if (!latestValuation) throw new Error("The portfolio needs at least one monthly valuation");
 const asOf = latestValuation.date;
@@ -23,11 +21,24 @@ for (const purchase of portfolioPurchases) {
   );
 }
 
+export function getPositionValue(month: (typeof portfolioMonthlyValuations)[number], symbol: string) {
+  const reported: Readonly<Record<string, number>> = "reportedValues" in month ? month.reportedValues : {};
+  const prices: Readonly<Record<string, number>> = month.prices;
+  const shares: Readonly<Record<string, number>> = month.shares;
+  return reported[symbol] ?? prices[symbol]! * shares[symbol]!;
+}
+
 export const portfolioHoldings: ReadonlyArray<PortfolioHolding> = Object.entries(latestValuation.shares)
   .filter(([, shares]) => shares > 0)
   .map(([symbol, shares]) => {
     const price = latestValuation.prices[symbol as keyof typeof latestValuation.prices];
-    return { symbol, shares, costBasis: costBasisBySymbol.get(symbol) ?? 0, price, marketValue: price * shares };
+    return {
+      symbol,
+      shares,
+      costBasis: costBasisBySymbol.get(symbol) ?? 0,
+      price,
+      marketValue: getPositionValue(latestValuation, symbol),
+    };
   });
 
 const roundCents = (amount: number) => Math.round(amount * 100) / 100;

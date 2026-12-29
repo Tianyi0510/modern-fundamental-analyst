@@ -2,13 +2,23 @@ import { expect, test } from "@playwright/test";
 
 test("memo disclosure animates both directions and respects reduced motion", { tag: "@mobile" }, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
+  for (const [prefix, homeLabel, expand, collapse] of [
+    ["", "View More Investment Memos", "View All Investment Memos", "Collapse Investment Memo List"],
+    ["/zh-tw", "查看更多投資備忘錄", "查看所有投資備忘錄", "收合備忘錄清單"],
+    ["/zh-cn", "查看更多投资备忘录", "查看所有投资备忘录", "收起备忘录列表"],
+  ] as const) {
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.goto(`${prefix}/memos`);
+    await page.goto(prefix || "/");
+    const link = page.getByRole("link", { name: homeLabel, exact: true });
+    await expect(link).toHaveAttribute("href", `${prefix}/memos`);
+    await link.click();
+    await expect(page).toHaveURL(`${prefix}/memos`);
     const disclosure = page.locator(".memo-disclosure");
     const summary = disclosure.locator("[data-slot=collapsible-trigger]");
     const panel = disclosure.locator("[data-slot=collapsible-content]");
+    await expect(summary).toHaveAccessibleName(new RegExp(expand));
     await summary.click();
+    await expect(summary).toHaveAccessibleName(new RegExp(collapse));
     await expect(summary).toHaveAttribute("aria-expanded", "true");
     await expect(panel).toBeVisible();
     await expect(panel).toHaveCSS("transition-property", "height");
@@ -17,6 +27,7 @@ test("memo disclosure animates both directions and respects reduced motion", { t
     await expect(summary).toHaveAttribute("aria-expanded", "true");
     await summary.click();
     await expect(panel).toBeHidden();
+    await expect(summary).toHaveAccessibleName(new RegExp(expand));
     await page.emulateMedia({ reducedMotion: "reduce" });
     await summary.focus();
     await page.keyboard.press("Enter");

@@ -18,7 +18,7 @@ it.each(getMemoCategories("en"))("shows published $label articles from a categor
     title: `${category.label} example`,
     category,
   }));
-  render(<MemoIndex memos={memos} locale="en" label="View all investment memos" />);
+  render(<MemoIndex memos={memos} locale="en" />);
   expect(screen.getByRole("combobox", { name: "Article category" })).toHaveValue(id);
   expect(screen.getByRole("heading", { name: `${label} example` })).toBeVisible();
   expect(screen.getByRole("status")).toHaveTextContent("1 published article");

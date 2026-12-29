@@ -4,12 +4,14 @@ import { colorContrast } from "../../../scripts/color-contrast";
 // Independent expectations from the approved Perfect Fourth specification.
 const treatments = {
   largeDisplay: [51, 67, 90, 1.15, 700],
+  pageDisplay: [38, 67, 90, 1.15, 700],
   mediumDisplay: [51, 51, 67, 1.15, 700],
   summaryDisplay: [51, 51, 51, 1.15, 700],
   smallDisplay: [38, 38, 38, 1.15, 700],
   largeHeadline: [38, 51, 67, 1.15, 700],
   mediumHeadline: [38, 51, 51, 1.15, 700],
   smallHeadline: [28, 38, 38, 1.15, 700],
+  homeCardTitle: [28, 28, 28, 1.15, 700],
   largeTitle: [28, 28, 28, 1.15, 700],
   mediumTitle: [21, 21, 21, 1.15, 700],
   largeLabel: [16, 16, 16, 1.5, 700],
@@ -21,11 +23,12 @@ const treatments = {
 type Role = keyof typeof treatments;
 const routeRoles: Record<string, Partial<Record<Role, string[]>>> = {
   "/": {
-    largeDisplay: [".hero h1", ".performance-value strong"],
+    pageDisplay: [".hero h1"],
+    largeDisplay: [".performance-value strong"],
     summaryDisplay: [".metric strong"],
     smallDisplay: [".allocation-caption > span"],
     largeHeadline: [".home-about h2", ".intro h2", ".section-heading h2", ".cta h2"],
-    largeTitle: [".memo-card h3"],
+    homeCardTitle: [".memo-card h3"],
     mediumTitle: [".footer-heading", ".holding-row strong", ".holding-row b"],
     largeBody: [".hero-bottom > p", ".home-about > div:last-child p", ".performance-copy p"],
     smallBody: [".memo-card [data-slot=card-description]", ".metric small", ".footer-bottom small"],
@@ -33,44 +36,44 @@ const routeRoles: Record<string, Partial<Record<Role, string[]>>> = {
     mediumLabel: [".header-actions nav a"],
   },
   "/about": {
-    largeDisplay: [".page-hero h1"],
+    pageDisplay: [".page-hero h1"],
     smallHeadline: ["h2.about-section-heading", ".about-closing h2"],
     mediumTitle: [".about-boundaries h2"],
     mediumBody: [".about-copy", ".about-boundaries ol"],
   },
   "/portfolio": {
-    largeDisplay: [".page-hero h1"],
+    pageDisplay: [".page-hero h1"],
     smallHeadline: [".portfolio-holdings-heading h2"],
     summaryDisplay: [".portfolio-kpis strong"],
     smallBody: ["tbody .portfolio-row > td"],
     largeLabel: [".portfolio-row > th", ".portfolio-total-row > td"],
   },
   "/performance": {
-    largeDisplay: [".page-hero h1"],
+    pageDisplay: [".page-hero h1"],
     smallHeadline: [".returns .section-heading h2", ".methodology h2"],
     summaryDisplay: [".performance-summary strong"],
     mediumTitle: ["#performance-twr-chart-title", "#performance-chart-title"],
   },
-  "/memos": { largeDisplay: [".page-hero h1"], largeTitle: [".memo-card h2", ".memo-index-row h2"] },
+  "/memos": { pageDisplay: [".page-hero h1"], largeTitle: [".memo-card h2", ".memo-index-row h2"] },
   "/contact": {
-    largeDisplay: [".page-hero h1"],
+    pageDisplay: [".page-hero h1"],
     largeTitle: ["#contact-subscribe-title", "#contact-form-title"],
     largeLabel: ["form .button"],
   },
   "/support": {
-    largeDisplay: [".page-hero h1"],
+    pageDisplay: [".page-hero h1"],
     largeTitle: [".support-section h2"],
     mediumDisplay: [".support-amount-option strong"],
   },
   "/disclaimer": {
-    largeDisplay: [".legal h1"],
+    pageDisplay: [".legal h1"],
     smallHeadline: [".legal-section h2"],
     mediumBody: [".legal-section-copy p"],
   },
-  "/subscription-preferences": { largeDisplay: ["main h1"] },
-  "/subscription-confirmation": { largeDisplay: ["main h1"] },
+  "/subscription-preferences": { pageDisplay: ["main h1"] },
+  "/subscription-confirmation": { pageDisplay: ["main h1"] },
   "/memos/microsoft-stock-analysis-fiscal-year-2024": {
-    largeDisplay: [".memo-article h1"],
+    pageDisplay: [".memo-article h1"],
     smallHeadline: [".article-body h2"],
     mediumTitle: [".memo-subsection h3"],
     mediumBody: [".article-body"],
@@ -134,6 +137,8 @@ for (const viewport of [viewports[0], viewports[2]]) {
 }
 
 function expectedSize(role: Role, width: number) {
+  if (role === "homeCardTitle" && width <= 430) return 21;
+  if (role === "largeHeadline" && width <= 430) return 28;
   return treatments[role][width < 800 ? 0 : width < 1200 ? 1 : 2];
 }
 function expectedRhythm(role: Role) {
@@ -239,7 +244,10 @@ for (const viewport of viewports) {
           }
 
           for (const [role, values] of observed) {
-            const expectedFontSize = expectedSize(role, viewport.width);
+            const expectedFontSize = expectedSize(
+              role === "pageDisplay" && viewport.width > 430 ? "largeDisplay" : role,
+              viewport.width,
+            );
 
             for (const sample of values) {
               const rhythm = expectedRhythm(role);

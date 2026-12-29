@@ -771,7 +771,7 @@ test.describe("mobile content and navigation QA", () => {
       "rgba(0, 0, 0, 0)",
     );
     await expect(page.locator('.mobile-menu-drawer nav a[aria-current="page"]')).toHaveCSS("color", "rgb(13, 40, 139)");
-    await expect(page.locator('.mobile-menu-drawer nav a[aria-current="page"]')).toHaveCSS("border-radius", "4px");
+    await expect(page.locator('.mobile-menu-drawer nav a[aria-current="page"]')).toHaveCSS("border-radius", "6px");
     await expect(page.locator(".mobile-menu-drawer nav a").first()).toHaveCSS("padding-left", "8px");
     const label = await languageTrigger.locator("span span").boundingBox();
     expect(label).not.toBeNull();
@@ -1000,7 +1000,7 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
       const selectedSurface = await current.evaluate((element) => getComputedStyle(element).backgroundColor);
       for (const link of await links.all()) {
         await expect(link).toHaveCSS("font-size", "16px");
-        await expect(link).toHaveCSS("border-radius", "4px");
+        await expect(link).toHaveCSS("border-radius", "6px");
         await expect(link.locator(":scope > svg")).toHaveAttribute("aria-hidden", "true");
         const bounds = await link.boundingBox();
         expect(bounds!.height).toBeGreaterThanOrEqual(48);

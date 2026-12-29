@@ -1,3 +1,4 @@
+import { dateTextType, sectionNumberType } from "@/components/editorial-type";
 import { ResponsiveHeadingBreak } from "@/components/heading-phrases";
 import { portfolioTwrSnapshot } from "@/features/portfolio/portfolio-twr";
 import { PortfolioMetric } from "@/features/portfolio/portfolio-metric";
@@ -181,7 +182,7 @@ export function PerformancePageContent({ locale }: { locale: Locale }) {
           intro={
             <>
               <p>{text.intro}</p>
-              <small className={appearance["date-text"]}>
+              <small className={dateTextType}>
                 {isChinese ? "截至 " : "As of "}
                 <time dateTime={portfolioSnapshot.asOf}>{asOf}</time>
                 {isChinese ? " · 每月更新" : " · Updated monthly"}
@@ -218,7 +219,7 @@ export function PerformancePageContent({ locale }: { locale: Locale }) {
         </PageHero>
         <section className={appearance["returns"] + " " + appearance["shell"]}>
           <div className={appearance["section-heading"]}>
-            <p className={appearance["section-number"]}>{text.chart}</p>
+            <p className={sectionNumberType}>{text.chart}</p>
             <h2>{text.measured}</h2>
           </div>
           <PerformanceChart locale={locale} />
@@ -226,7 +227,7 @@ export function PerformancePageContent({ locale }: { locale: Locale }) {
         </section>
         <div className={appearance["section-gray"]}>
           <section className={appearance["methodology"] + " " + appearance["shell"]}>
-            <h2>{text.methodology}</h2>
+            <h2 id="methodology">{text.methodology}</h2>
             <div className={appearance["methodology-content"]}>
               <div className={appearance["methodology-explanation"]}>{text.methodologyCopy}</div>
               <aside className={appearance["methodology-source"]}>

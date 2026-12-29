@@ -1,3 +1,4 @@
+import { dateTextType } from "@/components/editorial-type";
 import { getPlannedMemos, getPlannedMemoCopy } from "./planned-memos";
 import { appearance } from "./memo-cards.styles";
 import Link from "next/link";
@@ -65,7 +66,7 @@ export function MemoCards({ memos, locale, placement = "section", showPlaceholde
                 <Heading className={appearance.title}>{memo.title}</Heading>
                 <CardDescription className={appearance.description}>{memo.summary}</CardDescription>
               </CardContent>
-              <CardFooter className={`${appearance.footer} ${appearance["date-text"]}`}>
+              <CardFooter className={`${appearance.footer} ${dateTextType}`}>
                 <time dateTime={memo.publishedAt}>{formatDate(memo.publishedAt, locale, locale === "en")}</time> ·{" "}
                 {memo.readTime}
               </CardFooter>

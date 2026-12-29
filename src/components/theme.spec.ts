@@ -529,3 +529,51 @@ for (const scheduling of ["missing", "rejected"] as const) {
     }
   });
 }
+
+for (const { prefix } of labels) {
+  for (const colorScheme of ["light", "dark"] as const) {
+    test(`${prefix || "English"} ${colorScheme} allocation and 404 contrast and sidebar rows @mobile`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`${prefix}/`);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", colorScheme);
+      const card = page.getByRole("complementary").filter({ has: page.getByRole("heading", { level: 3 }) });
+      await expect(card).toHaveCSS("background-color", "rgb(125, 203, 250)");
+      const colors = await card.evaluate((element) => {
+        const background = getComputedStyle(element).backgroundColor;
+        const text = Array.from(element.querySelectorAll("h3, span, small, b")).map((node) => {
+          const style = getComputedStyle(node);
+          return { label: node.textContent, color: style.color, opacity: Number(style.opacity) };
+        });
+        return { background, text };
+      });
+      expect(colors.text.length).toBeGreaterThan(10);
+      for (const { label, color, opacity } of colors.text) {
+        expect(color, label ?? "").toBe("rgb(0, 0, 0)");
+        expect(colorContrast(color, colors.background, opacity)).toBeGreaterThanOrEqual(4.5);
+      }
+      await page.locator('[data-slot="sheet-trigger"]').click();
+      const menu = page.getByRole("dialog");
+      await menu.locator('[data-slot="collapsible-trigger"]').click();
+      const rows = menu.locator(
+        '[data-sidebar="menu-button"], [data-slot="collapsible-trigger"], a[hreflang], [data-theme-toggle]',
+      );
+      await expect(rows).toHaveCount(10);
+      for (const row of await rows.all()) {
+        await expect(row).toBeVisible();
+        await expect(row).toHaveCSS("border-radius", "6px");
+      }
+      await page.goto(`${prefix}/unknown-theme-review`);
+      const code = page.getByText("404", { exact: true });
+      await expect(code).toBeVisible();
+      const sample = await code.evaluate((el) => ({
+        foreground: getComputedStyle(el).color,
+        background: getComputedStyle(document.body).backgroundColor,
+      }));
+      expect(sample.foreground).toBe(colorScheme === "dark" ? "rgb(125, 203, 250)" : "rgb(13, 40, 139)");
+      expect(colorContrast(sample.foreground, sample.background)).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+}

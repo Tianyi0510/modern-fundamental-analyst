@@ -2,7 +2,6 @@ import { containerAppearance } from "@/components/container";
 
 export const appearance = {
   shell: containerAppearance,
-  "date-text": "date-text [font-family:var(--font-ui)] [font-variant-numeric:tabular-nums]",
   "portfolio-kpis":
     "portfolio-kpis grid auto-rows-fr grid-cols-[var(--grid-portfolio-summary)] @max-[72rem]/hero-summary:grid-cols-1 @min-[20rem]/hero-summary:@max-[22rem]/hero-summary:[&>*]:px-[var(--space-8px)] @max-[10rem]/hero-summary:[&>*]:px-[var(--space-4px)] compact:grid-cols-1",
   "portfolio-holdings-section": "portfolio-holdings-section bg-surface py-[var(--space-section-padding)]",

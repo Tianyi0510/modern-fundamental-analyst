@@ -29,7 +29,7 @@ export function HomeReturnBars({ label, series }: { label: string; series: [Seri
             return (
               <div key={name} className="relative min-w-0 text-center">
                 <div
-                  className={`bar-value absolute inset-x-0 ${index === 0 ? "bg-[var(--interactive-accent)]" : "bg-[var(--blue-bright)]"}`}
+                  className={`bar-value absolute inset-x-0 ${index === 0 ? "bg-[var(--chart-portfolio)]" : "bg-[var(--chart-benchmark)]"}`}
                   style={{ top: `${top}%`, height: `${height}%` }}
                 >
                   <span

@@ -1,6 +1,42 @@
 import { expect, test } from "@playwright/test";
 
 for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
+  test(`${prefix || "English"} short phone shows the summary and opening paragraph before scrolling @mobile`, async ({
+    page,
+  }) => {
+    for (const viewport of [
+      { width: 320, height: 568 },
+      { width: 375, height: 667 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto(`${prefix}/memos/microsoft-stock-analysis-fiscal-year-2024`);
+      await page.evaluate(() => document.fonts.ready);
+      const summary = page.locator(".article-lead");
+      const opening = page.locator(".memo-section").first();
+      const paragraph = opening.locator("p").first();
+      await expect(summary).toBeInViewport({ ratio: 1 });
+      await expect(page.locator(".memo-toc button").first()).toHaveAttribute("aria-expanded", "false");
+      await expect(page.locator("h1")).toHaveCSS("font-size", "38px");
+      await expect(opening.locator("h2")).toHaveCSS("font-size", "21px");
+      await expect(opening.locator("h3").first()).toHaveCSS("font-size", "16px");
+      await expect(opening.locator("h3").first()).toHaveCSS("font-weight", "700");
+      await expect(opening.locator("h2")).toBeInViewport({ ratio: 1 });
+      await expect(paragraph).toHaveCSS("font-size", "16px");
+      await expect(paragraph).toHaveCSS("line-height", "24px");
+      const firstLine = await paragraph.evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        const line = range.getClientRects()[0]!;
+        return { top: line.top, bottom: line.bottom, left: line.left, right: line.right };
+      });
+      expect(firstLine.top).toBeGreaterThanOrEqual(0);
+      expect(firstLine.bottom).toBeLessThanOrEqual(viewport.height);
+      expect(firstLine.left).toBeGreaterThanOrEqual(0);
+      expect(firstLine.right).toBeLessThanOrEqual(viewport.width);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    }
+  });
+
   test(`${prefix || "English"} MDX article preserves research and responsive layout @mobile`, async ({
     page,
   }, testInfo) => {
@@ -16,11 +52,11 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
       await page.evaluate(() => document.fonts.ready);
       await expect(body).toBeVisible();
       const hero = page.locator(".memo-article-header");
-      await expect(hero).toHaveCSS("padding-top", "64px");
+      await expect(hero).toHaveCSS("padding-top", width <= 800 ? "32px" : "64px");
       await expect(hero).toHaveCSS("padding-bottom", "0px");
       await expect(page.locator(".memo-article-body")).toHaveCSS("padding-bottom", "64px");
       for (const [before, after, gap] of [
-        [".article-meta", ".article-lead", 48],
+        [".article-meta", ".article-lead", 24],
         [".memo-references h2", ".memo-references li", 32],
         [".article-disclaimer h2", ".article-disclaimer p", 24],
       ] as const) {
@@ -58,9 +94,12 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
           ),
         );
       for (const gap of entryGaps) expect(gap).toBeCloseTo(paragraphGap, 1);
-      await expect(hero.locator("h1")).toHaveCSS("font-size", width < 800 ? "51px" : width < 1200 ? "67px" : "90px");
+      await expect(hero.locator("h1")).toHaveCSS(
+        "font-size",
+        width <= 430 ? "38px" : width < 800 ? "51px" : width < 1200 ? "67px" : "90px",
+      );
       await expect(hero.locator("h1")).toHaveCSS("margin-block-start", "0px");
-      await expect(hero.locator("h1")).toHaveCSS("margin-block-end", "48px");
+      await expect(hero.locator("h1")).toHaveCSS("margin-block-end", "24px");
       const share = hero.getByRole("button");
       await expect(share).toBeEnabled();
       const metadataText = hero.locator(".article-meta time");
@@ -75,10 +114,16 @@ for (const prefix of ["", "/zh-tw", "/zh-cn"]) {
       await expect(page.locator(".memo-article-body").getByRole("button")).toHaveCount(1);
       const meta = (await hero.locator(".article-meta").boundingBox())!;
       const action = (await share.boundingBox())!;
-      if (width <= 800) {
-        expect(Math.abs(action.x - meta.x)).toBeLessThan(1);
-      } else {
-        expect(Math.abs(action.x + action.width - meta.x - meta.width)).toBeLessThan(1);
+      expect(action.x + action.width).toBeCloseTo(meta.x + meta.width, 0);
+      const date = (await metadataText.boundingBox())!;
+      const duration = (await hero.locator(".article-meta time + span").boundingBox())!;
+      expect(duration.y).toBeCloseTo(date.y, 0);
+      expect(action.y).toBeLessThan(date.y + date.height);
+      if (width === 390) {
+        await page.setViewportSize({ width, height: 844 });
+        await expect(page.locator(".article-lead")).toBeInViewport({ ratio: 1 });
+        await expect(body.locator("h2").first()).toBeInViewport({ ratio: 1 });
+        await expect(body.locator("p").first()).toBeInViewport();
       }
       expect(action.x).toBeGreaterThanOrEqual(meta.x);
       expect(action.x + action.width).toBeLessThanOrEqual(meta.x + meta.width + 1);
@@ -144,4 +189,17 @@ test("Typeset memo preserves enlarged text and local scope", async ({ page }) =>
     page.locator(".memo-article-header .typeset, .article-lead.typeset, .article-disclaimer.typeset"),
   ).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("article outline spacing changes at 801px @mobile", async ({ page }) => {
+  await page.goto("/memos/microsoft-stock-analysis-fiscal-year-2024");
+  for (const [width, gap] of [
+    [800, 24],
+    [801, 48],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    const outline = (await page.locator(".memo-toc").boundingBox())!;
+    const body = (await page.locator(".article-body").boundingBox())!;
+    expect(body.y - outline.y - outline.height).toBeCloseTo(gap, 1);
+  }
 });

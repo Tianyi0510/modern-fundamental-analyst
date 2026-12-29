@@ -17,6 +17,10 @@ for (const theme of ["light", "dark"]) {
       { markup, theme },
     );
     const fixture = page.locator("#token-fixture");
+    const indicator = fixture.locator('[data-slot="chart-indicator"]');
+    await expect(indicator).toHaveCSS("border-radius", "2px");
+    await fixture.evaluate((element) => (element as HTMLElement).style.setProperty("--borderRadiusSmall", "5px"));
+    await expect(indicator).toHaveCSS("border-radius", "5px");
     const borders = fixture.locator(
       '[data-slot="toast"], [data-slot="table-row"], [data-slot="table-footer"], [data-slot="card-footer"], [data-slot="alert-dialog-footer"]',
     );

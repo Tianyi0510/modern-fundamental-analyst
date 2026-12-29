@@ -1,3 +1,4 @@
+import { createPageMetadata } from "@/lib/site-config";
 import { SiteHeader } from "@/components/site-header/site-header";
 import { PageHero } from "@/components/page-hero";
 import { Container } from "@/components/container";
@@ -6,6 +7,20 @@ import { getNavigationCopy } from "@/lib/navigation-copy";
 import { getLocalizedPath, type Locale } from "@/lib/i18n";
 import { confirmationCopy } from "@/features/subscriptions/confirmation-copy";
 import { SubscriptionConfirmationForm } from "@/features/subscriptions/subscription-confirmation-form";
+
+export function createConfirmationMetadata(locale: Locale) {
+  const { subject, body } = confirmationCopy[locale];
+  return {
+    ...createPageMetadata({
+      title: subject,
+      description: body,
+      path: "/subscription-confirmation",
+      indexable: false,
+      locale,
+    }),
+    referrer: "no-referrer" as const,
+  };
+}
 
 const pageBody: Record<Locale, string> = {
   en: "Confirm that you want to receive updates from Modern Fundamental Analyst. This link expires in 24 hours.",
