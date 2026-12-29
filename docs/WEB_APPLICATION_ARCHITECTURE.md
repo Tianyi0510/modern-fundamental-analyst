@@ -312,6 +312,8 @@ Use [npm audit](https://docs.npmjs.com/cli/v12/commands/npm-audit/) to inspect b
 
 On October 28, 2026, a targeted `npm update fast-uri --ignore-scripts` updated the locked transitive dependency from 3.1.8 to 3.1.9 without changing direct dependency ranges. The [URI advisory](https://github.com/advisories/GHSA-w74x-v6f9-j3xg) identifies 3.1.9 as patched.
 
+**December 29, 2026 dependency review.** The production audit returned zero findings. The full audit reported eight moderate development entries from the ESLint dependency paths to `minimatch`. The email renderer still uses `deepmerge-ts@8.0.2`. Its HTML parser pins `domutils@4.1.2` through an override scoped to `htmlparser2@10.1.0` because the parser’s declared 3.x range excludes the patched releases. Remove the override when the upstream chain accepts a patched version. Recheck the production audit and localized HTML and plain-text previews on any parser change. All three locales passed the email rendering and escaping checks with this override.
+
 ##### deepmerge Residual Risk
 
 **Workspace status, November 25, 2026.** Closed for the current lockfile. The resolved email dependency chain is `react-email@6.11.16 → @react-email/render@2.3.1 → html-to-text@10.0.1 → deepmerge-ts@8.0.2`. The lockfile contains no installation of the affected `deepmerge` package. On this date, `npm audit --omit=dev` reported zero findings. The full `npm audit` reported eight moderate entries in the development dependency tree involving `minimatch` and lint tooling.
