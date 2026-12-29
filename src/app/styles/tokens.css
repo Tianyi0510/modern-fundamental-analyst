@@ -85,6 +85,7 @@
   --width-content-compact: var(--width-720);
   --width-reading: var(--width-720);
   --radius-control: var(--borderRadiusMedium);
+  --radius-sidebar-row: var(--borderRadiusLarge);
   --radius-surface: var(--borderRadiusXLarge);
   --radius-data: var(--borderRadiusNone);
   --radius-memo: var(--borderRadiusNone);

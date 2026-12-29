@@ -101,7 +101,8 @@ export function ChartTooltipContent({
                 ) : (
                   <>
                     <div
-                      className="h-2.5 w-2.5 shrink-0 rounded-[2px] border-(--color-border) bg-(--color-bg)"
+                      data-slot="chart-indicator"
+                      className="h-2.5 w-2.5 shrink-0 rounded-[var(--borderRadiusSmall)] border-(--color-border) bg-(--color-bg)"
                       style={
                         {
                           "--color-bg": indicatorColor,

@@ -29,7 +29,7 @@ export const appearance = {
   "mobile-menu-top":
     "mobile-menu-top relative z-[2] px-[max(var(--space-page-gutter),calc((100%_-_var(--width-content))/2))] compact:px-[max(var(--space-page-gutter),calc((100%_-_var(--width-content-compact))/2))] flex items-center justify-between gap-[var(--space-8px)] shrink-0 bg-surface",
   "mobile-menu-content":
-    "mobile-menu-content relative min-h-0 px-[var(--space-page-gutter)] pt-[var(--space-8px)] pb-[max(24px,env(safe-area-inset-bottom))] bg-surface flex flex-1 flex-col gap-[var(--space-24px)] overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch]",
+    "mobile-menu-content [--radius-control:var(--radius-sidebar-row)] relative min-h-0 px-[var(--space-page-gutter)] pt-[var(--space-8px)] pb-[max(24px,env(safe-area-inset-bottom))] bg-surface flex flex-1 flex-col gap-[var(--space-24px)] overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch]",
   "mobile-language-links":
     "mobile-language-links relative z-[1] w-full grid shrink-0 rounded-[var(--radius-menu)] bg-[var(--sidebar-language-surface)] p-[var(--space-8px)]",
   "mobile-language-options": "mobile-language-options grid",
